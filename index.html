@@ -1,118 +1,1591 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#123047"><meta name="description" content="AssessTrack — bilingual interactive head-to-toe nursing assessment checklist, scoring and documentation tool.">
-<link rel="manifest" href="manifest.json"><link rel="icon" href="icons/icon.svg" type="image/svg+xml">
-<title>AssessTrack | Nursing Assessment</title>
-<style>
-:root{--navy:#123047;--navy2:#1d435a;--teal:#0e8b83;--teal2:#dff4f0;--bg:#f3f7f9;--card:#fff;--ink:#1c2b36;--muted:#687b88;--line:#dce6eb;--green:#16845b;--amber:#a96b08;--red:#c53d45;--shadow:0 8px 24px #12304712}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:100vh}.topbar{background:linear-gradient(120deg,var(--navy),#1b5365);color:#fff;padding:18px max(18px,calc((100vw - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:#ffffff18;display:grid;place-items:center;font-size:23px}.brand h1{font-size:21px;margin:0;letter-spacing:.2px}.brand p{margin:3px 0 0;color:#c7dbe2;font-size:12px}.top-actions{display:flex;gap:8px;align-items:center}.btn{border:0;border-radius:10px;padding:10px 14px;font-weight:650;background:var(--teal);color:#fff}.btn:hover{filter:brightness(.96)}.btn.secondary{background:#e8f0f3;color:var(--navy)}.btn.ghost{background:#ffffff18;color:white;border:1px solid #ffffff35}.btn.danger{background:#fff0f0;color:var(--red)}.btn.small{padding:7px 10px;font-size:13px}.shell{max-width:1180px;margin:22px auto;padding:0 18px 50px;display:grid;grid-template-columns:245px minmax(0,1fr);gap:20px}.sidebar{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;height:max-content;box-shadow:var(--shadow);position:sticky;top:14px}.navlabel{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);font-weight:800;padding:10px 10px 6px}.nav{width:100%;display:flex;align-items:center;gap:10px;padding:11px 10px;border:0;border-radius:10px;background:transparent;color:#3d5360;text-align:left;font-weight:650;margin:2px 0}.nav.active,.nav:hover{background:var(--teal2);color:#086b65}.nav .ico{width:22px;text-align:center}.main{min-width:0}.welcome{background:linear-gradient(115deg,#fff,#edf8f7);border:1px solid #d7ebe8;border-radius:17px;padding:22px;display:flex;justify-content:space-between;align-items:center;gap:15px;box-shadow:var(--shadow)}.welcome h2{margin:0 0 7px;font-size:25px;color:var(--navy)}.welcome p{margin:0;color:var(--muted);line-height:1.5}.pill{font-size:12px;padding:6px 10px;border-radius:99px;background:#e4f3ef;color:#08736b;font-weight:750;white-space:nowrap}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}.stat,.panel,.system-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow)}.stat small{color:var(--muted);font-weight:650}.stat strong{display:block;font-size:25px;color:var(--navy);margin-top:7px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:23px 0 12px}.section-head h3{margin:0;color:var(--navy);font-size:18px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.system-card{display:flex;gap:13px;align-items:flex-start;cursor:pointer;transition:.15s}.system-card:hover{transform:translateY(-2px);border-color:#9acfc8}.system-icon{width:42px;height:42px;border-radius:12px;background:#e8f5f3;display:grid;place-items:center;font-size:21px;flex-shrink:0}.system-card h4{margin:1px 0 5px;color:var(--navy);font-size:15px}.system-card p{margin:0;color:var(--muted);font-size:12px;line-height:1.4}.progress{height:7px;background:#e8eef1;border-radius:10px;overflow:hidden;margin-top:10px}.progress span{display:block;height:100%;background:var(--teal);width:0}.hidden{display:none!important}.page-title{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin:4px 0 16px}.page-title h2{margin:0;color:var(--navy)}.page-title p{margin:5px 0;color:var(--muted)}.field{display:flex;flex-direction:column;gap:6px;margin:10px 0}.field label{font-size:13px;color:#526672;font-weight:700}.field input,.field select,.field textarea,.inline-input{width:100%;padding:11px 12px;border:1px solid #cfdde3;border-radius:9px;background:#fff;color:var(--ink);outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px #0e8b8318}.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.checkrow{display:grid;grid-template-columns:minmax(0,1fr) 155px;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #edf1f3}.checkrow:last-child{border:0}.checkrow strong{display:block;font-size:14px}.checkrow small{display:block;color:var(--muted);margin-top:3px;font-size:12px}.checkrow select{padding:9px;border:1px solid #d5e0e5;border-radius:8px;background:white}.note{margin-top:12px}.alert{padding:12px 14px;border-radius:10px;margin:9px 0;font-size:13px;line-height:1.45}.alert.info{background:#edf5fb;color:#315a76}.alert.warn{background:#fff5df;color:#80540c}.alert.danger{background:#fff0f0;color:#a52c36}.alert.success{background:#eaf7f0;color:#176b4c}.toolbar{display:flex;gap:8px;flex-wrap:wrap}.scorebar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.scorecircle{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--teal) var(--pct,0%),#e8eef1 0);position:relative;font-weight:850;color:var(--navy)}.scorecircle:before{content:"";position:absolute;inset:7px;background:white;border-radius:50%}.scorecircle span{position:relative}.muted{color:var(--muted)}.table{width:100%;border-collapse:collapse;font-size:13px}.table th,.table td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}.table th{color:var(--muted);font-size:11px;text-transform:uppercase}.badge{display:inline-block;border-radius:99px;padding:4px 8px;font-size:11px;font-weight:800}.normal{background:#e7f6ee;color:#14734f}.abnormal{background:#fff3dc;color:#93600c}.critical{background:#ffe9e9;color:#b52e39}.na{background:#edf1f3;color:#61717b}.report{background:white;padding:24px;border:1px solid var(--line);border-radius:12px}.footer{text-align:center;color:#82919a;font-size:11px;padding:24px}.language-ar{direction:rtl}.language-ar .nav{text-align:right}.language-ar .checkrow,.language-ar .table{text-align:right}.language-ar .table th,.language-ar .table td{text-align:right}.language-ar .checkrow{grid-template-columns:minmax(0,1fr) 155px}.language-ar .brand{direction:ltr}.language-ar .top-actions{direction:ltr}.modalback{position:fixed;inset:0;background:#0b1c28a8;display:grid;place-items:center;padding:16px;z-index:5}.modal{background:white;border-radius:16px;padding:22px;max-width:560px;width:100%;max-height:90vh;overflow:auto}.modal h3{margin-top:0;color:var(--navy)}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#163b4e;color:white;padding:11px 16px;border-radius:10px;z-index:10;box-shadow:var(--shadow)}.smalltext{font-size:12px}.tabrow{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.tab{border:1px solid var(--line);background:white;padding:8px 12px;border-radius:9px;color:#526672;font-weight:700}.tab.active{background:var(--navy);color:white}.riskline{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #edf1f3}
-@media(max-width:850px){.shell{grid-template-columns:1fr}.sidebar{position:static;display:flex;overflow:auto;gap:3px;padding:8px}.navlabel{display:none}.nav{white-space:nowrap;width:auto;padding:9px}.stats{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.grid2,.formgrid{grid-template-columns:1fr}.welcome{align-items:flex-start;flex-direction:column}.checkrow{grid-template-columns:1fr;gap:7px}.checkrow select{width:100%}.topbar{padding:14px}.brand h1{font-size:18px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:21px}}
-@media print{.topbar,.sidebar,.no-print,.footer{display:none!important}.shell{display:block;margin:0;padding:0;max-width:none}.main{width:100%}.report{border:0;padding:0}.panel{box-shadow:none}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#123c42">
+    <meta name="description" content="Bilingual fracture and cast nursing assessment learning tool with neurovascular checks, vital signs, practice cases, and local records.">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/icon-192.png">
+    <title>AssessTrack: Fracture & Cast Care</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Cairo (for crisp Arabic typography) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#123c42',
+                            deep: '#134e4a',
+                            primary: '#0f766e',
+                            hover: '#0d635c',
+                            soft: '#f0fdfa',
+                            bg: '#f4f7f7',
+                            border: '#d6e2e2'
+                        }
+                    },
+                    fontFamily: {
+                        en: ['Inter', 'sans-serif'],
+                        ar: ['Cairo', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f4f7f7;
+            color: #1e293b;
+            -webkit-tap-highlight-color: transparent;
+        }
+        html[lang="en"] body { font-family: 'Inter', sans-serif; }
+        html[lang="ar"] body { font-family: 'Cairo', sans-serif; }
+
+        /* Smooth scrollbar for horizontal nav tabs */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Custom subtle transitions */
+        .card-hover { transition: transform 0.15s ease, box-shadow 0.15s ease; }
+        .card-hover:hover { transform: translateY(-1px); box-shadow: 0 6px 16px -4px rgba(18, 60, 66, 0.08); }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade { animation: fadeIn 0.25s ease-out; }
+        .safe-bottom { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+        @media print { header, nav, footer, button, .no-print { display: none !important; } body { background: #fff !important; } main { max-width: 100% !important; padding: 0 !important; } .hidden { display: none !important; } }
+    </style>
 </head>
-<body>
-<div class="app" id="app">
-<header class="topbar">
- <div class="brand"><div class="logo">🩺</div><div><h1>AssessTrack</h1><p data-i18n="tagline">Digital Nursing Assessment & Scoring System</p></div></div>
- <div class="top-actions"><button class="btn ghost small" id="langBtn">العربية</button><button class="btn ghost small" id="roleBtn">Student</button><button class="btn ghost small" id="installBtn" hidden>Install App</button></div>
-</header>
-<div class="shell" id="shell">
-<aside class="sidebar no-print">
- <div class="navlabel" data-i18n="workspace">Workspace</div>
- <button class="nav active" data-page="home"><span class="ico">⌂</span><span data-i18n="dashboard">Dashboard</span></button>
- <button class="nav" data-page="assessment"><span class="ico">☑</span><span data-i18n="newAssessment">New assessment</span></button>
- <button class="nav" data-page="vitals"><span class="ico">♥</span><span data-i18n="vitals">Vital signs</span></button>
- <button class="nav" data-page="history"><span class="ico">▤</span><span data-i18n="records">Assessment records</span></button>
- <button class="nav" data-page="practice"><span class="ico">✦</span><span data-i18n="practice">Practice cases</span></button>
- <div class="navlabel" data-i18n="tools">Tools</div>
- <button class="nav" data-page="instructor"><span class="ico">♙</span><span data-i18n="instructor">Instructor review</span></button>
- <button class="nav" data-page="settings"><span class="ico">⚙</span><span data-i18n="settings">Settings & data</span></button>
-</aside>
-<main class="main" id="main"></main>
-</div>
-<div class="footer">AssessTrack • Educational clinical skills companion • Not a diagnostic device</div>
-</div>
-<div id="modalRoot"></div><div id="toast" class="toast hidden"></div>
-<script>
-const SYSTEMS=[
-{ id:"general",icon:"👤",en:"General Survey",ar:"التقييم العام",desc:"Appearance, consciousness, comfort and pain",items:[["appearance","General appearance and hygiene","المظهر العام والنظافة"],["conscious","Level of consciousness and orientation","مستوى الوعي والتوجه"],["nutrition","Nutritional status and hydration","الحالة الغذائية والترطيب"],["pain","Pain: location, intensity, character","الألم: الموقع والشدة والطبيعة"],["mobility","Mobility, posture and distress","الحركة والوضعية وعلامات الضيق"]]},
-{ id:"neuro",icon:"🧠",en:"Neurological",ar:"الجهاز العصبي",desc:"Mental status, pupils, motor and sensory function",items:[["gcs","Glasgow Coma Scale (if indicated)","مقياس غلاسكو للغيبوبة عند الحاجة"],["pupils","Pupils: size, equality and reaction","الحدقتان: الحجم والتساوي والاستجابة"],["motor","Motor strength and symmetry","القوة العضلية والتناظر"],["sensation","Sensation and response to stimuli","الإحساس والاستجابة للمؤثرات"],["speech","Speech and facial symmetry","الكلام وتناظر الوجه"]]},
-{ id:"heent",icon:"👁️",en:"HEENT",ar:"الرأس والعينان والأذنان والأنف والحنجرة",desc:"Head, eyes, ears, nose and throat",items:[["head","Head/scalp inspection","فحص الرأس وفروة الرأس"],["eyes","Visual function and eye appearance","وظيفة البصر ومظهر العين"],["ears","Hearing and external ears","السمع والأذن الخارجية"],["nose","Nasal patency and mucosa","نفاذية الأنف والغشاء المخاطي"],["mouth","Oral mucosa, teeth and throat","الفم والأسنان والحنجرة"]]},
-{ id:"neck",icon:"🦴",en:"Neck",ar:"الرقبة",desc:"Range of motion, lymph nodes and relevant vascular signs",items:[["rom","Neck range of motion","مدى حركة الرقبة"],["nodes","Lymph nodes (if indicated)","العقد اللمفاوية عند الحاجة"],["jugular","Jugular venous appearance (if indicated)","مظهر الوريد الوداجي عند الحاجة"],["trachea","Tracheal position","موضع القصبة الهوائية"]]},
-{ id:"resp",icon:"🫁",en:"Respiratory",ar:"الجهاز التنفسي",desc:"Work of breathing, chest movement and lung sounds",items:[["rate","Respiratory rate and pattern","معدل التنفس ونمطه"],["effort","Work of breathing / accessory muscles","جهد التنفس والعضلات المساعدة"],["chest","Chest expansion and symmetry","تمدد الصدر والتناظر"],["sounds","Breath sounds (all relevant fields)","أصوات التنفس في المناطق المطلوبة"],["spo2","Oxygen saturation (SpO₂)","تشبع الأكسجين"]]},
-{ id:"cardio",icon:"❤️",en:"Cardiovascular",ar:"الجهاز القلبي الوعائي",desc:"Heart sounds, pulse, perfusion and edema",items:[["hr","Heart rate and rhythm","معدل ضربات القلب وانتظامها"],["sounds","Heart sounds","أصوات القلب"],["pulses","Peripheral pulses","النبضات الطرفية"],["capillary","Capillary refill","زمن إعادة الامتلاء الشعيري"],["edema","Peripheral edema","الوذمة الطرفية"]]},
-{ id:"gi",icon:"🩻",en:"Gastrointestinal",ar:"الجهاز الهضمي",desc:"Inspection, bowel sounds, tenderness and elimination",items:[["inspect","Abdominal contour and inspection","شكل البطن والفحص بالنظر"],["sounds","Bowel sounds (before palpation)","أصوات الأمعاء قبل الجس"],["tender","Tenderness, guarding or distension","الألم بالجس أو التصلب أو الانتفاخ"],["bowel","Bowel pattern and last movement","نمط الإخراج وآخر تبرز"],["intake","Appetite, nausea or vomiting","الشهية والغثيان أو القيء"]]},
-{ id:"gu",icon:"💧",en:"Genitourinary",ar:"الجهاز البولي والتناسلي",desc:"Urinary symptoms, output and relevant devices",items:[["void","Voiding pattern and symptoms","نمط التبول والأعراض"],["urine","Urine amount/appearance when observed","كمية البول ومظهره عند الملاحظة"],["device","Urinary catheter/device if present","القسطرة أو الجهاز البولي إن وجد"]]},
-{ id:"msk",icon:"🦵",en:"Musculoskeletal",ar:"الجهاز العضلي الهيكلي",desc:"Range of motion, strength, gait and safety",items:[["rom","Range of motion","مدى حركة المفاصل"],["strength","Muscle strength (0–5 scale if used)","القوة العضلية (مقياس 0–5 عند استخدامه)"],["gait","Gait, balance and transfer ability","المشي والتوازن والانتقال"],["limbs","Limb symmetry and deformity","تناظر الأطراف والتشوهات"]]},
-{ id:"skin",icon:"🖐️",en:"Skin & Wounds",ar:"الجلد والجروح",desc:"Color, temperature, integrity and pressure injury risk",items:[["color","Skin color and temperature","لون الجلد وحرارته"],["integrity","Skin integrity, wounds and bruising","سلامة الجلد والجروح والكدمات"],["pressure","Pressure injury risk / pressure areas","خطر قرح الضغط ومناطق الضغط"],["turgor","Moisture and turgor (context-dependent)","الرطوبة ومرونة الجلد حسب الحالة"]]},
-{ id:"vascular",icon:"🩸",en:"Peripheral Vascular",ar:"الأوعية الدموية الطرفية",desc:"Distal perfusion, pulses, temperature and swelling",items:[["distal","Distal color and temperature","لون الأطراف وحرارتها"],["pulses","Compare peripheral pulses","مقارنة النبضات الطرفية"],["refill","Capillary refill","إعادة الامتلاء الشعيري"],["swelling","Swelling and limb circumference if indicated","التورم ومحيط الطرف عند الحاجة"]]},
-{ id:"documentation",icon:"📋",en:"Final Review & Documentation",ar:"المراجعة النهائية والتوثيق",desc:"Summarize findings, priorities and escalation",items:[["review","All systems reviewed and findings verified","مراجعة جميع الأجهزة والتحقق من النتائج"],["priority","Priority concerns identified","تحديد المشكلات ذات الأولوية"],["handover","Findings communicated / escalated as required","إبلاغ النتائج والتصعيد عند الحاجة"],["safety","Patient comfort, privacy and safety maintained","الحفاظ على راحة المريض وخصوصيته وسلامته"]]}
-];
-const VITALS=[["hr","Heart rate","معدل ضربات القلب","bpm"],["rr","Respiratory rate","معدل التنفس","/min"],["temp","Temperature","درجة الحرارة","°C"],["spo2","SpO₂","تشبع الأكسجين","%"],["sbp","Systolic BP","الضغط الانقباضي","mmHg"],["dbp","Diastolic BP","الضغط الانبساطي","mmHg"],["pain","Pain score","درجة الألم","/10"]];
-const I18N={
-en:{tagline:"Digital Nursing Assessment & Scoring System",workspace:"Workspace",dashboard:"Dashboard",newAssessment:"New assessment",vitals:"Vital signs",records:"Assessment records",practice:"Practice cases",tools:"Tools",instructor:"Instructor review",settings:"Settings & data",welcome:"Welcome to AssessTrack",welcomeSub:"A structured companion for safe, systematic head-to-toe nursing assessment.",start:"Start new assessment",systems:"Assessment systems",completed:"Completed assessments",saved:"Saved records",completion:"Checklist completion",recent:"Recent assessments",noRecords:"No assessments saved yet. Start your first assessment.",patient:"Patient / case label",student:"Student name",date:"Assessment date",age:"Age",sex:"Sex",unit:"Clinical unit",notes:"Clinical notes",save:"Save assessment",cancel:"Cancel",normal:"Normal",abnormal:"Abnormal",critical:"Critical",notassessed:"Not assessed",selectStatus:"Select finding",itemNote:"Finding / note",vitalEntry:"Enter observations",alerts:"Clinical alerts",noAlerts:"No threshold alerts detected. Always interpret values in clinical context.",review:"Review & score",score:"Completion score",overall:"Overall completion",print:"Print report",delete:"Delete",open:"Open",all:"All",studentRole:"Student",instructorRole:"Instructor",role:"Current role",roleHelp:"Instructor view provides a review queue for records saved on this device.",export:"Export backup",import:"Import backup",clear:"Clear local data",cloud:"Cloud sync (optional)",cloudHelp:"Cloud sync is available after adding your own Firebase project configuration. Local saving works without setup.",firebase:"Firebase configuration",saveConfig:"Save configuration",sync:"Sync now",offline:"Offline-ready",practiceTitle:"Practice cases",practiceHelp:"Use these fictional scenarios to rehearse assessment and clinical reasoning. They are not real patient records.",case1:"Respiratory symptoms",case1d:"Adult with increased work of breathing and low oxygen saturation.",case2:"Post-operative review",case2d:"Adult after surgery reporting pain and reduced mobility.",case3:"Routine wellness check",case3d:"Stable adult attending a routine assessment.",loadCase:"Load practice case",instructorTitle:"Instructor review",instructorHelp:"Review saved assessments, completion, abnormal findings and student notes on this device.",noReview:"No saved assessments are available for review.",settingsTitle:"Settings & data",language:"Language",dataPrivacy:"Privacy & data",privacyText:"Records are stored in this browser on this device. Export backups regularly. Avoid entering identifiable patient information in this educational tool.",cloudConfig:"Firebase web app config (optional)",configHint:"Paste the Firebase config object from your Firebase project. Enable Authentication (Email/Password) and Cloud Firestore, then create a Firestore database.",email:"Email",password:"Password",signIn:"Sign in",signUp:"Create account",signOut:"Sign out",cloudStatus:"Cloud status",notConfigured:"Not configured",configured:"Configured",assessmentSaved:"Assessment saved on this device.",confirmDelete:"Delete this assessment?",confirmClear:"Delete all local assessments and settings?",patientRequired:"Enter a patient or case label first.",vitalsTitle:"Vital signs",vitalsHelp:"Enter measured values. Alerts are screening prompts, not diagnoses.",ageNote:"Adult reference prompts only. Use age-, condition- and facility-specific ranges.",report:"Nursing assessment report",generated:"Generated",finding:"Finding",system:"System",status:"Status",actions:"Actions",assessment:"Assessment",noFindings:"No documented findings.",disclaimer:"Educational support only. Not a diagnostic device or substitute for clinical judgment, instructor supervision, or facility policy.",clinicalNote:"Clinical note",noDate:"No date",name:"Name",caseLabel:"Case label",loading:"Loading…",caseLoaded:"Practice case loaded. Review and adapt the findings.",backupDone:"Backup exported.",importDone:"Backup imported.",invalidFile:"Invalid backup file.",configSaved:"Firebase configuration saved.",syncDone:"Cloud sync completed.",syncError:"Cloud sync failed. Check configuration and connection.",loginNeeded:"Sign in to use cloud sync.",assessmentCount:"Records",abnormalCount:"Abnormal / critical findings",startHint:"Select a system to document findings.",completeSystem:"Mark each item based on your assessment.",allSystems:"All systems",cloudLocal:"Local + optional cloud",patientDetails:"Assessment details",saveAndReport:"Save & view report",vitalsAlert:"Review this observation promptly according to clinical context and local escalation policy."},
-ar:{tagline:"نظام رقمي للتقييم والدرجات التمريضية",workspace:"مساحة العمل",dashboard:"لوحة التحكم",newAssessment:"تقييم جديد",vitals:"العلامات الحيوية",records:"سجلات التقييم",practice:"حالات تدريبية",tools:"الأدوات",instructor:"مراجعة المدرّس",settings:"الإعدادات والبيانات",welcome:"مرحباً بك في AssessTrack",welcomeSub:"مساعد منظم لإجراء فحص تمريضي شامل وآمن من الرأس إلى القدمين.",start:"بدء تقييم جديد",systems:"أجهزة وأنظمة التقييم",completed:"التقييمات المكتملة",saved:"السجلات المحفوظة",completion:"اكتمال قائمة الفحص",recent:"أحدث التقييمات",noRecords:"لا توجد تقييمات محفوظة بعد. ابدأ أول تقييم.",patient:"اسم المريض / رمز الحالة",student:"اسم الطالب",date:"تاريخ التقييم",age:"العمر",sex:"الجنس",unit:"القسم السريري",notes:"ملاحظات سريرية",save:"حفظ التقييم",cancel:"إلغاء",normal:"طبيعي",abnormal:"غير طبيعي",critical:"حرج",notassessed:"لم يتم التقييم",selectStatus:"اختر النتيجة",itemNote:"النتيجة / ملاحظة",vitalEntry:"أدخل الملاحظات",alerts:"التنبيهات السريرية",noAlerts:"لم يتم رصد تنبيهات حسب الحدود المدخلة. يجب دائماً تفسير القيم ضمن السياق السريري.",review:"مراجعة واحتساب الدرجة",score:"درجة الاكتمال",overall:"الاكتمال العام",print:"طباعة التقرير",delete:"حذف",open:"فتح",all:"الكل",studentRole:"طالب",instructorRole:"مدرّس",role:"الدور الحالي",roleHelp:"تعرض واجهة المدرّس سجلات هذا الجهاز لمراجعتها.",export:"تصدير نسخة احتياطية",import:"استيراد نسخة احتياطية",clear:"مسح البيانات المحلية",cloud:"المزامنة السحابية (اختيارية)",cloudHelp:"تتوفر المزامنة بعد إضافة إعدادات مشروع Firebase الخاص بك. الحفظ المحلي يعمل دون إعداد.",firebase:"إعداد Firebase",saveConfig:"حفظ الإعدادات",sync:"مزامنة الآن",offline:"جاهز للعمل دون إنترنت",practiceTitle:"حالات تدريبية",practiceHelp:"استخدم السيناريوهات الافتراضية للتدرب على الفحص والتفكير السريري. ليست سجلات مرضى حقيقيين.",case1:"أعراض تنفسية",case1d:"بالغ يعاني من زيادة جهد التنفس وانخفاض تشبع الأكسجين.",case2:"مراجعة ما بعد العملية",case2d:"بالغ بعد الجراحة يشكو من الألم وقلة الحركة.",case3:"فحص صحي روتيني",case3d:"بالغ مستقر يحضر لتقييم روتيني.",loadCase:"تحميل الحالة التدريبية",instructorTitle:"مراجعة المدرّس",instructorHelp:"راجع التقييمات المحفوظة ودرجة الاكتمال والنتائج غير الطبيعية وملاحظات الطلبة على هذا الجهاز.",noReview:"لا توجد تقييمات محفوظة للمراجعة.",settingsTitle:"الإعدادات والبيانات",language:"اللغة",dataPrivacy:"الخصوصية والبيانات",privacyText:"تُحفظ السجلات في هذا المتصفح على هذا الجهاز. صدّر نسخة احتياطية بانتظام. تجنب إدخال معلومات تعريفية عن المرضى في هذه الأداة التعليمية.",cloudConfig:"إعدادات تطبيق Firebase (اختياري)",configHint:"الصق كائن إعدادات Firebase من مشروعك. فعّل المصادقة (البريد الإلكتروني/كلمة المرور) وCloud Firestore، ثم أنشئ قاعدة بيانات.",email:"البريد الإلكتروني",password:"كلمة المرور",signIn:"تسجيل الدخول",signUp:"إنشاء حساب",signOut:"تسجيل الخروج",cloudStatus:"حالة السحابة",notConfigured:"غير مُعد",configured:"مُعد",assessmentSaved:"تم حفظ التقييم على هذا الجهاز.",confirmDelete:"هل تريد حذف هذا التقييم؟",confirmClear:"هل تريد حذف جميع التقييمات والإعدادات المحلية؟",patientRequired:"أدخل اسم المريض أو رمز الحالة أولاً.",vitalsTitle:"العلامات الحيوية",vitalsHelp:"أدخل القيم المقاسة. التنبيهات مؤشرات للمراجعة وليست تشخيصاً.",ageNote:"مؤشرات مرجعية للبالغين فقط. استخدم الحدود المناسبة للعمر والحالة وسياسة المنشأة.",report:"تقرير التقييم التمريضي",generated:"تاريخ الإنشاء",finding:"النتيجة",system:"الجهاز",status:"الحالة",actions:"الإجراءات",assessment:"التقييم",noFindings:"لا توجد نتائج موثقة.",disclaimer:"دعم تعليمي فقط. ليست أداة تشخيصية ولا بديلاً عن الحكم السريري أو إشراف المدرّس أو سياسة المنشأة.",clinicalNote:"ملاحظة سريرية",noDate:"بدون تاريخ",name:"الاسم",caseLabel:"رمز الحالة",loading:"جارٍ التحميل…",caseLoaded:"تم تحميل الحالة التدريبية. راجع النتائج وعدّلها.",backupDone:"تم تصدير النسخة الاحتياطية.",importDone:"تم استيراد النسخة الاحتياطية.",invalidFile:"ملف النسخة الاحتياطية غير صالح.",configSaved:"تم حفظ إعدادات Firebase.",syncDone:"اكتملت المزامنة السحابية.",syncError:"فشلت المزامنة. تحقق من الإعدادات والاتصال.",loginNeeded:"سجّل الدخول لاستخدام المزامنة السحابية.",assessmentCount:"السجلات",abnormalCount:"نتائج غير طبيعية / حرجة",startHint:"اختر جهازاً لتوثيق النتائج.",completeSystem:"حدّد حالة كل عنصر بناءً على فحصك.",allSystems:"جميع الأجهزة",cloudLocal:"محلي + سحابي اختياري",patientDetails:"تفاصيل التقييم",saveAndReport:"حفظ وعرض التقرير",vitalsAlert:"راجع هذه الملاحظة سريعاً وفق السياق السريري وسياسة التصعيد المحلية."}
-};
-let lang=localStorage.getItem("at_lang")||"en", role=localStorage.getItem("at_role")||"student", page="home", current=null, activeSystem=0, authUser=null, firebaseApp=null, auth=null, db=null;
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], t=k=>I18N[lang][k]||k, isAr=()=>lang==="ar";
-const load=()=>JSON.parse(localStorage.getItem("assessTrack_records")||"[]"), save=r=>localStorage.setItem("assessTrack_records",JSON.stringify(r)), esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const statusLabel=s=>({normal:t("normal"),abnormal:t("abnormal"),critical:t("critical"),na:t("notassessed")}[s]||t("notassessed"));
-function toast(msg){$("#toast").textContent=msg;$("#toast").classList.remove("hidden");setTimeout(()=>$("#toast").classList.add("hidden"),2600)}
-function setLang(v){lang=v;localStorage.setItem("at_lang",v);document.documentElement.lang=v;document.documentElement.dir=v==="ar"?"rtl":"ltr";$("#shell").classList.toggle("language-ar",v==="ar");$("#langBtn").textContent=v==="ar"?"English":"العربية";render()}
-function setRole(){role=role==="student"?"instructor":"student";localStorage.setItem("at_role",role);$("#roleBtn").textContent=role==="student"?t("studentRole"):t("instructorRole");render()}
-function nav(p){page=p;$$(".nav").forEach(n=>n.classList.toggle("active",n.dataset.page===p));render()}
-$$(".nav").forEach(n=>n.addEventListener("click",()=>nav(n.dataset.page)));
-$("#langBtn").onclick=()=>setLang(lang==="en"?"ar":"en");$("#roleBtn").onclick=setRole;
-function pageHead(title,sub=""){return `<div class="page-title"><div><h2>${title}</h2>${sub?`<p>${sub}</p>`:""}</div></div>`}
-function recordStats(){let r=load(), total=0,done=0; r.forEach(a=>Object.values(a.findings||{}).forEach(v=>{total++;if(v.status!=="na")done++}));return {r,total,done}}
-function home(){let {r,total,done}=recordStats(), recent=[...r].sort((a,b)=>b.updatedAt-a.updatedAt).slice(0,4),pct=total?Math.round(done/total*100):0;
-return `<section class="welcome"><div><span class="pill">${t("offline")}</span><h2>${t("welcome")}</h2><p>${t("welcomeSub")}</p></div><button class="btn" onclick="newAssessment()">${t("start")}　＋</button></section>
-<div class="stats"><div class="stat"><small>${t("completed")}</small><strong>${r.length}</strong></div><div class="stat"><small>${t("saved")}</small><strong>${r.length}</strong></div><div class="stat"><small>${t("completion")}</small><strong>${pct}%</strong></div><div class="stat"><small>${t("abnormalCount")}</small><strong>${r.reduce((n,a)=>n+Object.values(a.findings||{}).filter(x=>["abnormal","critical"].includes(x.status)).length,0)}</strong></div></div>
-<div class="section-head"><h3>${t("systems")}</h3><span class="muted smalltext">12 ${t("allSystems")}</span></div><div class="grid2">${SYSTEMS.map((s,i)=>`<div class="system-card" onclick="newAssessment(${i})"><div class="system-icon">${s.icon}</div><div><h4>${isAr()?s.ar:s.en}</h4><p>${isAr()?s.desc:s.desc}</p><div class="progress"><span style="width:0%"></span></div></div></div>`).join("")}</div>
-<div class="section-head"><h3>${t("recent")}</h3><button class="btn secondary small" onclick="nav('history')">${t("records")} →</button></div>${recent.length?`<div class="panel"><table class="table"><thead><tr><th>${t("patient")}</th><th>${t("student")}</th><th>${t("date")}</th><th></th></tr></thead><tbody>${recent.map(a=>`<tr><td>${esc(a.patient)}</td><td>${esc(a.student||"—")}</td><td>${esc(a.date||"—")}</td><td><button class="btn secondary small" onclick="openRecord('${a.id}')">${t("open")}</button></td></tr>`).join("")}</tbody></table></div>`:`<div class="panel muted">${t("noRecords")}</div>`}`}
-function newAssessment(systemIndex=0){current={id:"a"+Date.now(),patient:"",student:"",date:new Date().toISOString().slice(0,10),age:"",sex:"",unit:"",notes:"",findings:{},vitals:{},updatedAt:Date.now()};activeSystem=systemIndex;page="assessment";$$(".nav").forEach(n=>n.classList.toggle("active",n.dataset.page==="assessment"));render()}
-function openRecord(id){current=load().find(a=>a.id===id);if(!current)return;activeSystem=0;page="assessment";render()}
-function statusOptions(value){return `<option value="na" ${(!value||value==="na")?"selected":""}>${t("notassessed")}</option><option value="normal" ${value==="normal"?"selected":""}>${t("normal")}</option><option value="abnormal" ${value==="abnormal"?"selected":""}>${t("abnormal")}</option><option value="critical" ${value==="critical"?"selected":""}>${t("critical")}</option>`}
-function assessment(){if(!current)newAssessment();let s=SYSTEMS[activeSystem],f=current.findings||{},completed=Object.values(f).filter(x=>x.status!=="na").length,total=SYSTEMS.reduce((n,x)=>n+x.items.length,0),pct=Math.round(completed/total*100);
-return `${pageHead(t("newAssessment"),t("startHint"))}<div class="panel"><div class="section-head" style="margin-top:0"><h3>${t("patientDetails")}</h3><span class="pill">${t("assessment")}</span></div><div class="formgrid">
-${field("patient",t("patient"),current.patient,"text")}${field("student",t("student"),current.student,"text")}${field("date",t("date"),current.date,"date")}${field("age",t("age"),current.age,"number")}${selectField("sex",t("sex"),current.sex,["","Female","Male","Other / not specified"])}${field("unit",t("unit"),current.unit,"text")}</div>
-<div class="field"><label>${t("notes")}</label><textarea id="assessmentNotes" rows="2">${esc(current.notes)}</textarea></div></div>
-<div class="panel" style="margin-top:14px"><div class="scorebar"><div class="scorecircle" style="--pct:${pct}%"><span>${pct}%</span></div><div><strong>${t("score")}</strong><div class="muted smalltext">${completed} / ${total} ${t("completed").toLowerCase()}</div></div><div style="margin-left:auto" class="toolbar"><button class="btn secondary small" onclick="nav('vitals')">${t("vitals")}</button><button class="btn small" onclick="saveAssessment()">${t("save")}</button></div></div></div>
-<div class="section-head"><h3>${t("systems")}</h3><span class="muted smalltext">${activeSystem+1} / 12</span></div><div class="tabrow">${SYSTEMS.map((x,i)=>`<button class="tab ${i===activeSystem?"active":""}" onclick="activeSystem=${i};render()">${x.icon} ${isAr()?x.ar:x.en}</button>`).join("")}</div>
-<div class="panel"><h3 style="margin:0 0 5px;color:var(--navy)">${s.icon} ${isAr()?s.ar:s.en}</h3><p class="muted smalltext">${s.desc}</p><p class="muted smalltext">${t("completeSystem")}</p>${s.items.map(([id,en,ar])=>{let v=f[s.id+"_"+id]||{status:"na",note:""};return `<div class="checkrow"><div><strong>${isAr()?ar:en}</strong><small>${t("itemNote")}</small><input class="inline-input" style="margin-top:7px" placeholder="${t("itemNote")}" value="${esc(v.note)}" oninput="setFinding('${s.id}_${id}','note',this.value)"></div><select onchange="setFinding('${s.id}_${id}','status',this.value)">${statusOptions(v.status)}</select></div>`}).join("")}
-<div class="toolbar" style="justify-content:space-between;margin-top:16px"><button class="btn secondary" ${activeSystem===0?"disabled":""} onclick="activeSystem--;render()">←</button><button class="btn" onclick="${activeSystem===11?"saveAssessment()":"activeSystem++;render()"}">${activeSystem===11?t("saveAndReport"):"Next →"}</button></div></div>
-<div class="alert info">${t("disclaimer")}</div>`}
-function field(id,label,value,type="text"){return `<div class="field"><label>${label}</label><input id="f_${id}" type="${type}" value="${esc(value)}"></div>`}
-function selectField(id,label,value,opts){return `<div class="field"><label>${label}</label><select id="f_${id}">${opts.map((o,i)=>`<option value="${esc(o)}" ${value===o?"selected":""}>${o||"—"}</option>`).join("")}</select></div>`}
-function setFinding(k,key,val){if(!current)return;current.findings[k]=current.findings[k]||{status:"na",note:""};current.findings[k][key]=val;current.updatedAt=Date.now()}
-function collectDetails(){["patient","student","date","age","sex","unit"].forEach(k=>{let el=$("#f_"+k);if(el)current[k]=el.value});if($("#assessmentNotes"))current.notes=$("#assessmentNotes").value}
-function saveAssessment(){if(!current)return;collectDetails();if(!current.patient.trim()){toast(t("patientRequired"));return}current.updatedAt=Date.now();let records=load(),i=records.findIndex(a=>a.id===current.id);if(i>=0)records[i]=current;else records.push(current);save(records);toast(t("assessmentSaved"));renderReport(current)}
-function vitalAlerts(v){let a=[];const n=k=>Number(v[k]);if(v.hr!==""&&v.hr!=null&&(n("hr")<50||n("hr")>100))a.push(["hr",n("hr")<40||n("hr")>130?"critical":"warn",`Heart rate ${v.hr} bpm — outside common adult resting reference prompt (60–100 bpm).`]);if(v.rr!==""&&v.rr!=null&&(n("rr")<12||n("rr")>20))a.push(["rr",n("rr")<8||n("rr")>30?"critical":"warn",`Respiratory rate ${v.rr}/min — outside common adult reference prompt (12–20/min).`]);if(v.temp!==""&&v.temp!=null&&(n("temp")<36||n("temp")>=38))a.push(["temp",n("temp")>=39||n("temp")<35?"critical":"warn",`Temperature ${v.temp} °C — review in clinical context.`]);if(v.spo2!==""&&v.spo2!=null&&n("spo2")<95)a.push(["spo2",n("spo2")<90?"critical":"warn",`SpO₂ ${v.spo2}% — low reading; verify signal and assess patient promptly.`]);if(v.sbp!==""&&v.sbp!=null&&(n("sbp")<90||n("sbp")>=140))a.push(["bp",n("sbp")<80||n("sbp")>=180?"critical":"warn",`Systolic BP ${v.sbp} mmHg — outside this tool's adult screening prompt.`]);if(v.dbp!==""&&v.dbp!=null&&n("dbp")>=90)a.push(["dbp",n("dbp")>=120?"critical":"warn",`Diastolic BP ${v.dbp} mmHg — elevated screening prompt.`]);if(v.pain!==""&&v.pain!=null&&n("pain")>=7)a.push(["pain","warn",`Pain score ${v.pain}/10 — severe pain reported.`]);return a}
-function vitals(){if(!current)newAssessment();let v=current.vitals||{},alerts=vitalAlerts(v);return `${pageHead(t("vitalsTitle"),t("vitalsHelp"))}<div class="panel"><div class="alert info">${t("ageNote")}</div><div class="formgrid">${VITALS.map(([id,en,ar,unit])=>`<div class="field"><label>${isAr()?ar:en} (${unit})</label><input type="number" step="${id==="temp"?"0.1":"1"}" id="v_${id}" value="${esc(v[id]??"")}" placeholder="—" oninput="updateVital('${id}',this.value)"></div>`).join("")}</div><div class="toolbar"><button class="btn" onclick="saveVitals()">${t("save")}</button><button class="btn secondary" onclick="nav('assessment')">${t("newAssessment")}</button></div></div><div class="section-head"><h3>${t("alerts")}</h3></div><div class="panel">${alerts.length?alerts.map(a=>`<div class="alert ${a[1]==="critical"?"danger":"warn"}">${a[2]}<div class="smalltext">${t("vitalsAlert")}</div></div>`).join(""):`<div class="alert success">${t("noAlerts")}</div>`}</div><div class="alert info">${t("disclaimer")}</div>`}
-function updateVital(k,v){if(!current)return;current.vitals=current.vitals||{};current.vitals[k]=v}
-function saveVitals(){if(!current)newAssessment();VITALS.forEach(([id])=>{let el=$("#v_"+id);if(el)updateVital(id,el.value)});toast(t("assessmentSaved"));render()}
-function recordsPage(){let r=[...load()].sort((a,b)=>b.updatedAt-a.updatedAt);return `${pageHead(t("records"))}<div class="panel">${r.length?`<table class="table"><thead><tr><th>${t("patient")}</th><th>${t("student")}</th><th>${t("date")}</th><th>${t("abnormalCount")}</th><th>${t("actions")}</th></tr></thead><tbody>${r.map(a=>{let bad=Object.values(a.findings||{}).filter(x=>["abnormal","critical"].includes(x.status)).length;return `<tr><td>${esc(a.patient)}</td><td>${esc(a.student||"—")}</td><td>${esc(a.date||"—")}</td><td>${bad}</td><td><div class="toolbar"><button class="btn secondary small" onclick="openRecord('${a.id}')">${t("open")}</button><button class="btn secondary small" onclick="renderReportById('${a.id}')">${t("print")}</button><button class="btn danger small" onclick="deleteRecord('${a.id}')">${t("delete")}</button></div></td></tr>`}).join("")}</tbody></table>`:`<p class="muted">${t("noRecords")}</p>`}</div>`}
-function deleteRecord(id){if(!confirm(t("confirmDelete")))return;save(load().filter(a=>a.id!==id));render()}
-function renderReportById(id){let a=load().find(x=>x.id===id);if(a)renderReport(a)}
-function renderReport(a){page="report";let rows=[];SYSTEMS.forEach(s=>s.items.forEach(([id,en,ar])=>{let v=a.findings?.[s.id+"_"+id];if(v&&v.status!=="na")rows.push({system:isAr()?s.ar:s.en,item:isAr()?ar:en,status:v.status,note:v.note})}));let bad=rows.filter(x=>["abnormal","critical"].includes(x.status)),total=SYSTEMS.reduce((n,s)=>n+s.items.length,0),done=rows.length,pct=Math.round(done/total*100),alerts=vitalAlerts(a.vitals||{});
-$("#main").innerHTML=`<div class="page-title no-print"><div><h2>${t("report")}</h2><p>${esc(a.patient)} • ${esc(a.date||"")}</p></div><div class="toolbar"><button class="btn secondary" onclick="nav('history')">${t("records")}</button><button class="btn" onclick="window.print()">${t("print")} ⎙</button></div></div><div class="report"><h2 style="color:var(--navy)">AssessTrack — ${t("report")}</h2><p class="muted">${t("generated")}: ${new Date().toLocaleString()}</p><hr><div class="formgrid"><p><b>${t("patient")}:</b> ${esc(a.patient)}</p><p><b>${t("student")}:</b> ${esc(a.student||"—")}</p><p><b>${t("date")}:</b> ${esc(a.date||"—")}</p><p><b>${t("age")}:</b> ${esc(a.age||"—")}</p><p><b>${t("sex")}:</b> ${esc(a.sex||"—")}</p><p><b>${t("unit")}:</b> ${esc(a.unit||"—")}</p></div><div class="panel"><b>${t("score")}:</b> ${pct}% (${done}/${total}) &nbsp; • &nbsp; <b>${t("abnormalCount")}:</b> ${bad.length}</div><h3>${t("vitalsTitle")}</h3><table class="table"><tbody>${VITALS.map(([id,en,ar,u])=>`<tr><td>${isAr()?ar:en}</td><td>${esc(a.vitals?.[id]??"—")} ${u}</td></tr>`).join("")}</tbody></table><h3>${t("finding")}</h3>${rows.length?`<table class="table"><thead><tr><th>${t("system")}</th><th>${t("finding")}</th><th>${t("status")}</th><th>${t("clinicalNote")}</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${esc(x.system)}</td><td>${esc(x.item)}</td><td><span class="badge ${x.status}">${statusLabel(x.status)}</span></td><td>${esc(x.note||"—")}</td></tr>`).join("")}</tbody></table>`:`<p>${t("noFindings")}</p>`}<h3>${t("alerts")}</h3>${alerts.length?alerts.map(x=>`<p>• ${esc(x[2])}</p>`).join(""):`<p>${t("noAlerts")}</p>`}<h3>${t("notes")}</h3><p>${esc(a.notes||"—")}</p><hr><p class="smalltext muted">${t("disclaimer")}</p></div>`;$$(".nav").forEach(n=>n.classList.remove("active"))}
-function practice(){return `${pageHead(t("practiceTitle"),t("practiceHelp"))}<div class="grid2">${[["case1","case1d","resp"],["case2","case2d","post"],["case3","case3d","well"]].map(([title,desc,id])=>`<div class="panel"><div class="system-icon">🧪</div><h3>${t(title)}</h3><p class="muted">${t(desc)}</p><button class="btn" onclick="loadPractice('${id}')">${t("loadCase")}</button></div>`).join("")}</div><div class="alert info">${t("disclaimer")}</div>`}
-function loadPractice(id){newAssessment();current.patient="SIMULATION — "+(id==="resp"?"Respiratory case":id==="post"?"Post-operative case":"Routine wellness");current.student="Practice learner";current.unit="Simulation";if(id==="resp"){current.vitals={hr:112,rr:28,temp:37.4,spo2:89,sbp:104,dbp:68,pain:2};current.findings["resp_effort"]={status:"abnormal",note:"Increased work of breathing"};current.findings["resp_spo2"]={status:"critical",note:"Low oxygen saturation; reassess and escalate"};current.findings["cardio_hr"]={status:"abnormal",note:"Tachycardia"};}else if(id==="post"){current.vitals={hr:96,rr:20,temp:37.8,spo2:96,sbp:118,dbp:76,pain:7};current.findings["general_pain"]={status:"abnormal",note:"Pain 7/10"};current.findings["msk_gait"]={status:"abnormal",note:"Needs assistance with mobilization"};}else{current.vitals={hr:76,rr:16,temp:36.8,spo2:98,sbp:118,dbp:74,pain:0};}toast(t("caseLoaded"));render()}
-function instructor(){let r=[...load()].sort((a,b)=>b.updatedAt-a.updatedAt);return `${pageHead(t("instructorTitle"),t("instructorHelp"))}<div class="stats"><div class="stat"><small>${t("assessmentCount")}</small><strong>${r.length}</strong></div><div class="stat"><small>${t("abnormalCount")}</small><strong>${r.reduce((n,a)=>n+Object.values(a.findings||{}).filter(x=>["abnormal","critical"].includes(x.status)).length,0)}</strong></div></div><div class="panel">${r.length?`<table class="table"><thead><tr><th>${t("patient")}</th><th>${t("student")}</th><th>${t("date")}</th><th>${t("score")}</th><th>${t("actions")}</th></tr></thead><tbody>${r.map(a=>{let total=SYSTEMS.reduce((n,s)=>n+s.items.length,0),done=Object.values(a.findings||{}).filter(x=>x.status!=="na").length;return `<tr><td>${esc(a.patient)}</td><td>${esc(a.student||"—")}</td><td>${esc(a.date||"—")}</td><td>${Math.round(done/total*100)}%</td><td><button class="btn secondary small" onclick="renderReportById('${a.id}')">${t("open")}</button></td></tr>`}).join("")}</tbody></table>`:`<p class="muted">${t("noReview")}</p>`}</div>`}
-function settings(){let cfg=localStorage.getItem("at_firebase_config")||"", configured=!!cfg;return `${pageHead(t("settingsTitle"))}<div class="panel"><h3>${t("language")}</h3><button class="btn secondary" onclick="setLang('${lang==="en"?"ar":"en"}')">${lang==="en"?"العربية":"English"}</button></div><div class="panel" style="margin-top:12px"><h3>${t("dataPrivacy")}</h3><p class="muted">${t("privacyText")}</p><div class="toolbar"><button class="btn" onclick="exportData()">${t("export")}</button><label class="btn secondary" for="importFile">${t("import")}</label><input id="importFile" type="file" accept="application/json" hidden onchange="importData(this.files[0])"><button class="btn danger" onclick="clearData()">${t("clear")}</button></div></div><div class="panel" style="margin-top:12px"><h3>${t("cloud")}</h3><p class="muted">${t("cloudHelp")}</p><div class="riskline"><b>${t("cloudStatus")}</b><span class="badge ${configured?"normal":"na"}">${configured?t("configured"):t("notConfigured")}</span></div><div class="field"><label>${t("cloudConfig")}</label><textarea id="firebaseConfig" rows="5" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}'>${esc(cfg)}</textarea><small class="muted">${t("configHint")}</small></div><button class="btn" onclick="saveFirebaseConfig()">${t("saveConfig")}</button><hr><div class="formgrid"><div class="field"><label>${t("email")}</label><input id="cloudEmail" type="email" autocomplete="username"></div><div class="field"><label>${t("password")}</label><input id="cloudPassword" type="password" autocomplete="current-password"></div></div><div class="toolbar"><button class="btn secondary" onclick="cloudAuth('signin')">${t("signIn")}</button><button class="btn secondary" onclick="cloudAuth('signup')">${t("signUp")}</button><button class="btn" onclick="syncCloud()">${t("sync")}</button><button class="btn danger" onclick="cloudAuth('signout')">${t("signOut")}</button></div><p id="cloudMessage" class="muted smalltext">${authUser?esc(authUser.email):t("loginNeeded")}</p></div><div class="alert info">${t("disclaimer")}</div>`}
-function exportData(){let blob=new Blob([JSON.stringify({app:"AssessTrack",version:1,records:load()},null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="assessTrack-backup-"+new Date().toISOString().slice(0,10)+".json";a.click();URL.revokeObjectURL(url);toast(t("backupDone"))}
-function importData(file){if(!file)return;let r=new FileReader();r.onload=()=>{try{let data=JSON.parse(r.result);if(!Array.isArray(data.records))throw 0;save([...load(),...data.records]);toast(t("importDone"));render()}catch(e){toast(t("invalidFile"))}};r.readAsText(file)}
-function clearData(){if(!confirm(t("confirmClear")))return;localStorage.removeItem("assessTrack_records");localStorage.removeItem("at_firebase_config");render()}
-function saveFirebaseConfig(){let raw=$("#firebaseConfig").value.trim();try{let c=JSON.parse(raw);if(!c.apiKey||!c.projectId||!c.appId)throw 0;localStorage.setItem("at_firebase_config",JSON.stringify(c));toast(t("configSaved"));initFirebase().then(()=>render())}catch(e){toast("Invalid Firebase config JSON")}}
-async function initFirebase(){let raw=localStorage.getItem("at_firebase_config");if(!raw)return false;try{let c=JSON.parse(raw);let appmod=await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),authmod=await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js"),dbmod=await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js");firebaseApp=appmod.getApps().length?appmod.getApp():appmod.initializeApp(c);auth=authmod.getAuth(firebaseApp);db=dbmod.getFirestore(firebaseApp);window._fb={authmod,dbmod};authmod.onAuthStateChanged(auth,u=>{authUser=u});return true}catch(e){console.error(e);return false}}
-async function cloudAuth(action){try{if(!auth){if(!await initFirebase())throw Error("Configure Firebase first");}let m=window._fb.authmod;if(action==="signout"){await m.signOut(auth);authUser=null;toast(t("signOut"));return}let email=$("#cloudEmail").value,password=$("#cloudPassword").value;if(!email||!password)throw Error("Enter email and password");let cred=action==="signup"?await m.createUserWithEmailAndPassword(auth,email,password):await m.signInWithEmailAndPassword(auth,email,password);authUser=cred.user;$("#cloudMessage").textContent=cred.user.email;toast("Authentication successful")}catch(e){$("#cloudMessage").textContent=e.message;}}
-async function syncCloud(){try{if(!authUser)throw Error(t("loginNeeded"));let m=window._fb.dbmod,ref=m.doc(db,"users",authUser.uid,"assessTrack","records");await m.setDoc(ref,{records:load(),updatedAt:Date.now()});toast(t("syncDone"))}catch(e){toast(e.message||t("syncError"))}}
-function render(){document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";$("#shell").classList.toggle("language-ar",lang==="ar");$("#langBtn").textContent=lang==="ar"?"English":"العربية";$("#roleBtn").textContent=role==="student"?t("studentRole"):t("instructorRole");let html={home,assessment,vitals,history:recordsPage,practice,instructor,settings}[page]||home;$("#main").innerHTML=html();$$(".nav").forEach(n=>n.classList.toggle("active",n.dataset.page===page))}
-render();
-if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(console.warn);
-let deferredPrompt;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;$("#installBtn").hidden=false});$("#installBtn").onclick=async()=>{if(deferredPrompt){deferredPrompt.prompt();deferredPrompt=null}};
-if(localStorage.getItem("at_firebase_config"))initFirebase();
-</script>
-</body></html>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Toast / Notification Banner (No alert/confirm used) -->
+    <div id="toast-container" class="fixed bottom-4 inset-x-0 z-50 flex justify-center pointer-events-none px-4"></div>
+
+    <!-- Custom Confirmation Modal -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 animate-fade">
+            <h3 id="confirm-title" class="text-lg font-bold text-slate-900 mb-2">Confirm Action</h3>
+            <p id="confirm-message" class="text-sm text-slate-600 mb-6">Are you sure you want to proceed?</p>
+            <div class="flex justify-end gap-3">
+                <button id="confirm-cancel-btn" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 transition">Cancel</button>
+                <button id="confirm-ok-btn" class="px-4 py-2 rounded-xl text-sm font-medium text-white bg-red-600 hover:bg-red-700 transition">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- View Record Details Modal -->
+    <div id="record-modal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 animate-fade">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200">
+                <h3 id="record-modal-title" class="text-lg font-bold text-brand-dark">Assessment Details</h3>
+                <button onclick="closeRecordModal()" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-800 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div id="record-modal-body" class="p-6 overflow-y-auto space-y-4 text-sm"></div>
+            <div class="px-6 py-3 border-t border-slate-200 bg-slate-50 rounded-b-2xl flex justify-end">
+                <button onclick="closeRecordModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-brand-primary hover:bg-brand-hover transition" data-i18n="close">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Top Header Bar -->
+    <header class="bg-gradient-to-r from-brand-dark to-brand-deep text-white shadow-md sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <!-- Brand & Title -->
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center shrink-0">
+                    <!-- Bone / Medical Cross SVG Icon -->
+                    <svg class="w-6 h-6 text-teal-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M17 10c.7-.7 1.69 0 2.5 0a2.5 2.5 0 1 0 0-5 .5.5 0 0 1-.5-.5 2.5 2.5 0 1 0-5 0c0 .81.7 1.8 0 2.5l-7 7c-.7.7-1.69 0-2.5 0a2.5 2.5 0 0 0 0 5c.28 0 .5.22.5.5a2.5 2.5 0 1 0 5 0c0-.81-.7-1.8 0-2.5Z"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-bold leading-tight tracking-tight">AssessTrack</h1>
+                    <p id="app-subtitle" class="text-xs text-teal-100/90 leading-snug" data-i18n="subtitle">Fracture &amp; Cast Nursing Assessment &amp; Scoring System</p>
+                </div>
+            </div>
+
+            <!-- Header Actions: Language & Mode Toggles -->
+            <div class="flex items-center gap-2 sm:gap-2.5">
+                <button id="lang-toggle-btn" onclick="toggleLanguage()" class="px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-teal-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/></svg>
+                    <span id="lang-toggle-label">العربية</span>
+                </button>
+                <button id="mode-toggle-btn" onclick="toggleMode()" class="px-3.5 py-1.5 rounded-xl bg-teal-600/80 hover:bg-teal-600 border border-teal-300/40 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-emerald-300"></span>
+                    <span id="mode-toggle-label">Student</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="bg-white border-b border-brand-border sticky top-[68px] z-20 shadow-xs">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+            <div id="nav-tabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-2.5">
+                <!-- Populated dynamically by JS -->
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- 1. DASHBOARD VIEW -->
+        <section id="view-dashboard" class="space-y-6 animate-fade">
+            <!-- Welcome Banner -->
+            <div class="bg-white rounded-2xl border border-brand-border p-6 sm:p-8 shadow-xs flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+                <div class="space-y-2 max-w-2xl">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-teal-50 text-brand-primary border border-teal-200">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                        <span data-i18n="offlineReady">Offline-ready</span>
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-brand-dark" data-i18n="welcomeTitle">Welcome to AssessTrack</h2>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed" data-i18n="welcomeDesc">A structured companion for safe, systematic Fracture &amp; Cast nursing assessment, 6 P’s neurovascular monitoring, and early compartment syndrome detection.</p>
+                </div>
+                <button onclick="startNewAssessment()" class="shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-brand-primary hover:bg-brand-hover text-white font-semibold shadow-sm hover:shadow transition text-sm sm:text-base">
+                    <span data-i18n="startNewAssessment">Start new assessment</span>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                </button>
+            </div>
+
+            <!-- 4 KPI Summary Cards -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white rounded-2xl border border-brand-border p-5 card-hover">
+                    <div class="text-xs sm:text-sm font-medium text-slate-500 mb-2" data-i18n="kpiCompleted">Completed assessments</div>
+                    <div id="kpi-completed" class="text-3xl font-bold text-brand-dark">0</div>
+                </div>
+                <div class="bg-white rounded-2xl border border-brand-border p-5 card-hover">
+                    <div class="text-xs sm:text-sm font-medium text-slate-500 mb-2" data-i18n="kpiSaved">Saved records</div>
+                    <div id="kpi-saved" class="text-3xl font-bold text-brand-dark">0</div>
+                </div>
+                <div class="bg-white rounded-2xl border border-brand-border p-5 card-hover">
+                    <div class="text-xs sm:text-sm font-medium text-slate-500 mb-2" data-i18n="kpiCompletion">Checklist completion</div>
+                    <div id="kpi-completion" class="text-3xl font-bold text-brand-primary">0%</div>
+                </div>
+                <div class="bg-white rounded-2xl border border-brand-border p-5 card-hover">
+                    <div class="text-xs sm:text-sm font-medium text-slate-500 mb-2" data-i18n="kpiAbnormal">Abnormal / critical findings</div>
+                    <div id="kpi-abnormal" class="text-3xl font-bold text-red-600">0</div>
+                </div>
+            </div>
+
+            <!-- Quick 6 P's Safety Reminder -->
+            <div class="bg-white rounded-2xl border border-brand-border p-6 shadow-xs">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-bold text-brand-dark flex items-center gap-2">
+                        <svg class="w-5 h-5 text-brand-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                        <span data-i18n="sixPsTitle">Quick Safety Reminder: The 6 P’s of Neurovascular Assessment</span>
+                    </h3>
+                    <button onclick="switchTab('cases')" class="text-xs sm:text-sm font-semibold text-brand-primary hover:underline" data-i18n="tryPracticeCases">Try Practice Cases →</button>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+                    <div class="p-3 rounded-xl bg-red-50/70 border border-red-200/80">
+                        <div class="font-bold text-red-800 text-sm" data-i18n="p1Title">1. Pain</div>
+                        <div class="text-xs text-red-700 mt-0.5" data-i18n="p1Desc">Pain on passive stretch (Early ACS!)</div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                        <div class="font-bold text-slate-800 text-sm" data-i18n="p2Title">2. Pallor</div>
+                        <div class="text-xs text-slate-600 mt-0.5" data-i18n="p2Desc">Pale or cyanotic distal skin</div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-200/80">
+                        <div class="font-bold text-amber-800 text-sm" data-i18n="p3Title">3. Paresthesia</div>
+                        <div class="text-xs text-amber-700 mt-0.5" data-i18n="p3Desc">Numbness or tingling sensation</div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                        <div class="font-bold text-slate-800 text-sm" data-i18n="p4Title">4. Paralysis</div>
+                        <div class="text-xs text-slate-600 mt-0.5" data-i18n="p4Desc">Weakness or inability to move digits</div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-red-50/70 border border-red-200/80">
+                        <div class="font-bold text-red-800 text-sm" data-i18n="p5Title">5. Pulselessness</div>
+                        <div class="text-xs text-red-700 mt-0.5" data-i18n="p5Desc">Weak/absent pulse, Cap refill &gt;3s</div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                        <div class="font-bold text-slate-800 text-sm" data-i18n="p6Title">6. Poikilothermia</div>
+                        <div class="text-xs text-slate-600 mt-0.5" data-i18n="p6Desc">Coolness distal to the cast</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. NEW ASSESSMENT VIEW -->
+        <section id="view-assessment" class="hidden space-y-6 animate-fade">
+            <!-- Header Bar with Live Score -->
+            <div class="bg-white rounded-2xl border border-brand-border p-5 sm:p-6 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-xl font-bold text-brand-dark" data-i18n="newAssessmentTitle">New Fracture &amp; Cast Assessment</h2>
+                    <p class="text-sm text-slate-500 mt-0.5" data-i18n="newAssessmentSubtitle">Document patient details, neurovascular 6 P’s, cast integrity, and safety findings.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-4">
+                    <div class="min-w-[180px]">
+                        <div class="flex justify-between text-xs font-semibold mb-1">
+                            <span class="text-slate-600" data-i18n="completionScore">Completion score</span>
+                            <span id="live-score-text" class="text-brand-primary">0% (0/27)</span>
+                        </div>
+                        <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden border border-slate-200">
+                            <div id="live-score-bar" class="bg-brand-primary h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <button onclick="saveCurrentAssessment()" class="px-5 py-2.5 rounded-xl bg-brand-primary hover:bg-brand-hover text-white text-sm font-semibold shadow-sm transition flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/></svg>
+                        <span data-i18n="saveAssessment">Save assessment</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Live Compartment Syndrome Alert Banner (shown if critical neurovascular item abnormal) -->
+            <div id="acs-warning-banner" class="hidden bg-red-50 border-l-4 border-red-600 rounded-xl p-4 flex items-start gap-3">
+                <svg class="w-6 h-6 text-red-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                <div>
+                    <h4 class="font-bold text-red-800 text-sm" data-i18n="acsAlertTitle">CRITICAL ALERT: Possible Acute Compartment Syndrome</h4>
+                    <p class="text-xs text-red-700 mt-0.5" data-i18n="acsAlertDesc">One or more critical neurovascular findings (Pain on passive stretch, Pulselessness, or Paresthesia) were flagged. Notify the physician/orthopedic surgeon immediately, loosen constrictive dressings as ordered, and keep limb at heart level.</p>
+                </div>
+            </div>
+
+            <!-- Assessment Details Form -->
+            <div class="bg-white rounded-2xl border border-brand-border p-5 sm:p-6 shadow-xs">
+                <h3 class="text-base font-bold text-brand-dark mb-4" data-i18n="assessmentDetails">Assessment details</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="patientLabel">Patient / case label</label>
+                        <input type="text" id="meta-patient" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-primary/30 focus:border-brand-primary" placeholder="e.g., Case A-101">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="studentName">Student name</label>
+                        <input type="text" id="meta-student" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-primary/30 focus:border-brand-primary" placeholder="e.g., Ahmad Al-Anazi">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="age">Age</label>
+                        <input type="number" id="meta-age" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-primary/30 focus:border-brand-primary" placeholder="e.g., 26">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="sex">Sex</label>
+                        <select id="meta-sex" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-primary/30 focus:border-brand-primary">
+                            <option value="Male" data-i18n="male">Male</option>
+                            <option value="Female" data-i18n="female">Female</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="date">Assessment date</label>
+                        <input type="date" id="meta-date" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-primary/30 focus:border-brand-primary">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="unit">Clinical unit</label>
+                        <input type="text" id="meta-unit" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-primary/30 focus:border-brand-primary" placeholder="Orthopedic Ward / ER">
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="fractureCastType">Fracture site &amp; Cast type</label>
+                        <input type="text" id="meta-cast" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-primary/30 focus:border-brand-primary" placeholder="e.g., Right Tibial Fracture - Long Leg Plaster Cast">
+                    </div>
+                    <div class="sm:col-span-2 lg:col-span-4">
+                        <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="clinicalNotes">Clinical notes</label>
+                        <textarea id="meta-notes" rows="2" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-primary/30 focus:border-brand-primary" placeholder="Additional observations, analgesia given, physician notification time..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Structured Accordion Systems -->
+            <div id="checklist-systems-container" class="space-y-4">
+                <!-- Populated dynamically by JS -->
+            </div>
+        </section>
+
+        <!-- 3. VITAL SIGNS VIEW -->
+        <section id="view-vitals" class="hidden space-y-6 animate-fade">
+            <div class="bg-white rounded-2xl border border-brand-border p-5 sm:p-6 shadow-xs">
+                <div class="mb-5">
+                    <h2 class="text-xl font-bold text-brand-dark" data-i18n="vitalsTitle">Vital Signs &amp; Pain Monitoring</h2>
+                    <p class="text-sm text-slate-500 mt-0.5" data-i18n="vitalsSubtitle">Enter measured values. Alerts are educational screening prompts for fracture complications, not diagnoses.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="hrLabel">Heart rate (bpm)</label>
+                        <input type="number" id="vs-hr" oninput="evaluateVitalSigns()" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-primary/30 focus:border-brand-primary" placeholder="60 - 100">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="tempLabel">Temperature (°C)</label>
+                        <input type="number" step="0.1" id="vs-temp" oninput="evaluateVitalSigns()" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-primary/30 focus:border-brand-primary" placeholder="36.5 - 37.5">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="rrLabel">Respiratory rate (/min)</label>
+                        <input type="number" id="vs-rr" oninput="evaluateVitalSigns()" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-primary/30 focus:border-brand-primary" placeholder="12 - 20">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="spo2Label">SpO2 (%)</label>
+                        <input type="number" id="vs-spo2" oninput="evaluateVitalSigns()" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-primary/30 focus:border-brand-primary" placeholder="95 - 100">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="sbpLabel">Systolic BP (mmHg)</label>
+                        <input type="number" id="vs-sbp" oninput="evaluateVitalSigns()" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-primary/30 focus:border-brand-primary" placeholder="90 - 120">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="dbpLabel">Diastolic BP (mmHg)</label>
+                        <input type="number" id="vs-dbp" oninput="evaluateVitalSigns()" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-primary/30 focus:border-brand-primary" placeholder="60 - 80">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="painLabel">Pain score (/10)</label>
+                        <input type="number" min="0" max="10" id="vs-pain" oninput="evaluateVitalSigns()" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-primary/30 focus:border-brand-primary" placeholder="0 - 10">
+                    </div>
+                </div>
+
+                <!-- Real-time Clinical Alerts Box -->
+                <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 mb-6">
+                    <h3 class="text-sm font-bold text-slate-800 mb-2 flex items-center gap-2">
+                        <svg class="w-4 h-4 text-brand-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        <span data-i18n="clinicalAlerts">Clinical alerts</span>
+                    </h3>
+                    <div id="vitals-alerts-list" class="space-y-2 text-sm text-slate-600">
+                        <p data-i18n="noThresholdAlerts">No threshold alerts detected. Always interpret values in clinical context.</p>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap gap-3">
+                    <button onclick="saveCurrentAssessment()" class="px-5 py-2.5 rounded-xl bg-brand-primary hover:bg-brand-hover text-white text-sm font-semibold transition" data-i18n="saveAssessment">Save assessment</button>
+                    <button onclick="switchTab('assessment')" class="px-5 py-2.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-brand-primary border border-teal-200 text-sm font-semibold transition" data-i18n="goToChecklist">Go to Checklist →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. ASSESSMENT RECORDS VIEW -->
+        <section id="view-records" class="hidden space-y-6 animate-fade">
+            <div class="bg-white rounded-2xl border border-brand-border p-5 sm:p-6 shadow-xs">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                    <div>
+                        <h2 class="text-xl font-bold text-brand-dark" data-i18n="recordsTitle">Assessment Records</h2>
+                        <p class="text-sm text-slate-500 mt-0.5" data-i18n="recordsSubtitle">Organized repository of saved assessments stored locally on this device.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="exportRecordsCSV()" class="px-4 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 text-brand-primary border border-teal-200 text-sm font-semibold transition" data-i18n="exportCsv">Export CSV</button>
+                        <button onclick="startNewAssessment()" class="px-4 py-2 rounded-xl bg-brand-primary hover:bg-brand-hover text-white text-sm font-semibold transition" data-i18n="newBtn">+ New</button>
+                    </div>
+                </div>
+
+                <div id="records-list-container" class="overflow-x-auto">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. PRACTICE CASES VIEW -->
+        <section id="view-cases" class="hidden space-y-6 animate-fade">
+            <div class="bg-white rounded-2xl border border-brand-border p-5 sm:p-6 shadow-xs">
+                <h2 class="text-xl font-bold text-brand-dark mb-1" data-i18n="casesTitle">Practice Cases</h2>
+                <p class="text-sm text-slate-500 mb-6" data-i18n="casesSubtitle">Use these fictional orthopedic scenarios to rehearse neurovascular assessment and clinical reasoning. They are not real patient records.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5" id="practice-cases-grid">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. INSTRUCTOR REVIEW VIEW -->
+        <section id="view-instructor" class="hidden space-y-6 animate-fade">
+            <div class="bg-white rounded-2xl border border-brand-border p-5 sm:p-6 shadow-xs">
+                <h2 class="text-xl font-bold text-brand-dark mb-1" data-i18n="instructorTitle">Instructor Review</h2>
+                <p class="text-sm text-slate-500 mb-6" data-i18n="instructorSubtitle">Inspect saved student assessments, verify scoring accuracy, and provide formative feedback.</p>
+
+                <!-- Aggregate Stats -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                    <div class="p-4 rounded-xl bg-teal-50/70 border border-teal-200">
+                        <div class="text-xs font-semibold text-teal-800" data-i18n="statTotalRecords">Total Records</div>
+                        <div id="inst-total-records" class="text-2xl font-bold text-brand-dark mt-1">0</div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <div class="text-xs font-semibold text-slate-600" data-i18n="statAvgCompletion">Avg Completion %</div>
+                        <div id="inst-avg-completion" class="text-2xl font-bold text-brand-primary mt-1">0%</div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-red-50/70 border border-red-200">
+                        <div class="text-xs font-semibold text-red-800" data-i18n="statTotalCritical">Total Critical Findings</div>
+                        <div id="inst-total-critical" class="text-2xl font-bold text-red-600 mt-1">0</div>
+                    </div>
+                </div>
+
+                <div id="instructor-reviews-container" class="space-y-4">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. SETTINGS & DATA VIEW -->
+        <section id="view-settings" class="hidden space-y-6 animate-fade">
+            <div class="bg-white rounded-2xl border border-brand-border p-5 sm:p-6 shadow-xs space-y-6 max-w-3xl">
+                <div>
+                    <h2 class="text-xl font-bold text-brand-dark mb-1" data-i18n="settingsTitle">Settings &amp; Data</h2>
+                    <p class="text-sm text-slate-500" data-i18n="settingsSubtitle">Manage language preferences, local backups, and educational privacy controls.</p>
+                </div>
+
+                <!-- Language Preference -->
+                <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-4">
+                    <div>
+                        <h3 class="font-bold text-sm text-slate-800" data-i18n="languagePref">Language / اللغة</h3>
+                        <p class="text-xs text-slate-500 mt-0.5" data-i18n="languagePrefDesc">Switch interface between English (LTR) and Arabic (RTL).</p>
+                    </div>
+                    <button onclick="toggleLanguage()" class="px-4 py-2 rounded-xl bg-brand-primary hover:bg-brand-hover text-white text-sm font-semibold transition">
+                        <span id="settings-lang-label">العربية</span>
+                    </button>
+                </div>
+
+                <!-- Privacy & Data Management -->
+                <div class="p-4 rounded-xl border border-slate-200 space-y-4">
+                    <div>
+                        <h3 class="font-bold text-sm text-slate-800" data-i18n="privacyDataTitle">Privacy &amp; Data Management</h3>
+                        <p class="text-xs text-slate-600 mt-1 leading-relaxed" data-i18n="privacyDataDesc">Records are stored locally in this browser on this device. Export backups regularly. Avoid entering real patient names, national IDs, or identifiable hospital records in this educational tool.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-3">
+                        <button onclick="exportBackup()" class="px-4 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 text-brand-primary border border-teal-200 text-sm font-semibold transition flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                            <span data-i18n="exportBackup">Export backup (JSON)</span>
+                        </button>
+                        <label class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 text-sm font-semibold transition flex items-center gap-2 cursor-pointer">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                            <span data-i18n="importBackup">Import backup</span>
+                            <input type="file" accept=".json" onchange="importBackup(event)" class="hidden">
+                        </label>
+                        <button onclick="promptClearData()" class="px-4 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-sm font-semibold transition flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                            <span data-i18n="clearData">Clear local data</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Persistent Educational Safety Disclaimer Footer -->
+    <footer class="bg-white border-t border-brand-border mt-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 text-center space-y-1">
+            <p class="text-xs font-semibold text-brand-primary" data-i18n="footerTag">AssessTrack: Fracture &amp; Cast Edition — Educational clinical skills companion • Not a diagnostic device</p>
+            <p class="text-[11px] text-slate-500" data-i18n="footerDisclaimer">Educational support only. Not a diagnostic device or substitute for clinical judgment, instructor supervision, or facility policy.</p>
+        </div>
+    </footer>
+
+    <script>
+        /* =====================================================================
+           1. STATE & INTERNATIONALIZATION (EN / AR)
+           ===================================================================== */
+        const STORAGE_KEY = 'assesstrack_fracture_cast_records_v1';
+
+        let appState = {
+            lang: 'en',
+            mode: 'student', // 'student' | 'instructor'
+            activeTab: 'dashboard',
+            records: [],
+            openAccordions: { 'neurovascular': true, 'general': true },
+            currentChecklist: {} // { itemId: { status: 'normal'|'abnormal'|'na', note: '' } }
+        };
+
+        const I18N = {
+            en: {
+                subtitle: "Fracture & Cast Nursing Assessment & Scoring System",
+                modeStudent: "Student",
+                modeInstructor: "Instructor",
+                tabDashboard: "Dashboard",
+                tabAssessment: "New assessment",
+                tabVitals: "Vital signs",
+                tabRecords: "Assessment records",
+                tabCases: "Practice cases",
+                tabInstructor: "Instructor review",
+                tabSettings: "Settings & data",
+                offlineReady: "Offline-ready",
+                welcomeTitle: "Welcome to AssessTrack",
+                welcomeDesc: "A structured companion for safe, systematic Fracture & Cast nursing assessment, 6 P’s neurovascular monitoring, and early compartment syndrome detection.",
+                startNewAssessment: "Start new assessment",
+                kpiCompleted: "Completed assessments",
+                kpiSaved: "Saved records",
+                kpiCompletion: "Checklist completion",
+                kpiAbnormal: "Abnormal / critical findings",
+                sixPsTitle: "Quick Safety Reminder: The 6 P’s of Neurovascular Assessment",
+                tryPracticeCases: "Try Practice Cases →",
+                p1Title: "1. Pain", p1Desc: "Pain on passive stretch (Early ACS!)",
+                p2Title: "2. Pallor", p2Desc: "Pale or cyanotic distal skin",
+                p3Title: "3. Paresthesia", p3Desc: "Numbness or tingling sensation",
+                p4Title: "4. Paralysis", p4Desc: "Weakness or inability to move digits",
+                p5Title: "5. Pulselessness", p5Desc: "Weak/absent pulse, Cap refill >3s",
+                p6Title: "6. Poikilothermia", p6Desc: "Coolness distal to the cast",
+                newAssessmentTitle: "New Fracture & Cast Assessment",
+                newAssessmentSubtitle: "Document patient details, neurovascular 6 P’s, cast integrity, and safety findings.",
+                completionScore: "Completion score",
+                saveAssessment: "Save assessment",
+                acsAlertTitle: "CRITICAL ALERT: Possible Acute Compartment Syndrome",
+                acsAlertDesc: "One or more critical neurovascular findings (Pain on passive stretch, Pulselessness, or Paresthesia) were flagged. Notify the physician/orthopedic surgeon immediately, loosen constrictive dressings as ordered, and keep limb at heart level.",
+                assessmentDetails: "Assessment details",
+                patientLabel: "Patient / case label",
+                studentName: "Student name",
+                age: "Age",
+                sex: "Sex",
+                male: "Male",
+                female: "Female",
+                date: "Assessment date",
+                unit: "Clinical unit",
+                fractureCastType: "Fracture site & Cast type",
+                clinicalNotes: "Clinical notes",
+                statusNormal: "Normal",
+                statusAbnormal: "Abnormal / Critical",
+                statusNA: "Not assessed",
+                notePlaceholder: "Finding / note...",
+                vitalsTitle: "Vital Signs & Pain Monitoring",
+                vitalsSubtitle: "Enter measured values. Alerts are educational screening prompts for fracture complications, not diagnoses.",
+                hrLabel: "Heart rate (bpm)",
+                tempLabel: "Temperature (°C)",
+                rrLabel: "Respiratory rate (/min)",
+                spo2Label: "SpO2 (%)",
+                sbpLabel: "Systolic BP (mmHg)",
+                dbpLabel: "Diastolic BP (mmHg)",
+                painLabel: "Pain score (/10)",
+                clinicalAlerts: "Clinical alerts",
+                noThresholdAlerts: "No threshold alerts detected. Always interpret values in clinical context.",
+                goToChecklist: "Go to Checklist →",
+                recordsTitle: "Assessment Records",
+                recordsSubtitle: "Organized repository of saved assessments stored locally on this device.",
+                newBtn: "+ New",
+                exportCsv: "Export CSV",
+                printRecords: "Print",
+                searchRecords: "Search by case, student, or fracture...",
+                noRecordsYet: "No assessments saved yet. Start your first assessment or load a practice case.",
+                viewBtn: "View",
+                deleteBtn: "Delete",
+                casesTitle: "Practice Cases",
+                casesSubtitle: "Use these fictional orthopedic scenarios to rehearse neurovascular assessment and clinical reasoning. They are not real patient records.",
+                loadCaseBtn: "Load practice case",
+                instructorTitle: "Instructor Review",
+                instructorSubtitle: "Inspect saved student assessments, verify scoring accuracy, and provide formative feedback.",
+                statTotalRecords: "Total Records",
+                statAvgCompletion: "Avg Completion %",
+                statTotalCritical: "Total Critical Findings",
+                feedbackLabel: "Instructor Feedback",
+                statusApproved: "Approved",
+                statusRevision: "Needs Revision",
+                statusPending: "Pending Review",
+                saveFeedbackBtn: "Save Feedback",
+                settingsTitle: "Settings & Data",
+                settingsSubtitle: "Manage language preferences, local backups, and educational privacy controls.",
+                languagePref: "Language / اللغة",
+                languagePrefDesc: "Switch interface between English (LTR) and Arabic (RTL).",
+                privacyDataTitle: "Privacy & Data Management",
+                privacyDataDesc: "Records are stored locally in this browser on this device. Export backups regularly. Avoid entering real patient names, national IDs, or identifiable hospital records in this educational tool.",
+                exportBackup: "Export backup (JSON)",
+                importBackup: "Import backup",
+                clearData: "Clear local data",
+                footerTag: "AssessTrack: Fracture & Cast Edition — Educational clinical skills companion • Not a diagnostic device",
+                footerDisclaimer: "Educational support only. Not a diagnostic device or substitute for clinical judgment, instructor supervision, or facility policy.",
+                close: "Close",
+                msgSaved: "Assessment saved successfully!",
+                msgLoadedCase: "Practice case loaded into New Assessment & Vital Signs.",
+                msgDeleted: "Record deleted.",
+                msgFeedbackSaved: "Instructor feedback saved.",
+                msgExported: "Backup downloaded successfully.",
+                msgImported: "Backup imported successfully.",
+                msgCleared: "All local data cleared.",
+                confirmDeleteTitle: "Delete Record",
+                confirmDeleteMsg: "Are you sure you want to delete this assessment record?",
+                confirmClearTitle: "Clear All Local Data",
+                confirmClearMsg: "This will permanently delete all saved assessments from this browser. Export a backup first if needed."
+            },
+            ar: {
+                subtitle: "نظام التقييم والتصحيح التمريضي للكسور والجبائر",
+                modeStudent: "طالب",
+                modeInstructor: "مشرف",
+                tabDashboard: "لوحة التحكم",
+                tabAssessment: "تقييم جديد",
+                tabVitals: "العلامات الحيوية",
+                tabRecords: "سجلات التقييم",
+                tabCases: "حالات تدريبية",
+                tabInstructor: "مراجعة المشرف",
+                tabSettings: "الإعدادات والبيانات",
+                offlineReady: "يعمل بدون إنترنت",
+                welcomeTitle: "مرحباً بك في AssessTrack",
+                welcomeDesc: "رفيق تعليمي منظم لإجراء التقييم التمريضي للكسور والجبائر، الفحص الوعائي العصبي (6 P's)، والكشف المبكر عن متلازمة الحيز.",
+                startNewAssessment: "بدء تقييم جديد",
+                kpiCompleted: "التقييمات المكتملة",
+                kpiSaved: "السجلات المحفوظة",
+                kpiCompletion: "نسبة إتمام القائمة",
+                kpiAbnormal: "نتائج غير طبيعية / حرجة",
+                sixPsTitle: "تذكير سريع للسلامة: علامات الفحص الوعائي العصبي (6 P's)",
+                tryPracticeCases: "جرب الحالات التدريبية ←",
+                p1Title: "1. الألم (Pain)", p1Desc: "ألم مع التمدد السلبي (علامة مبكرة لمتلازمة الحيز!)",
+                p2Title: "2. الشحوب (Pallor)", p2Desc: "شحوب أو ازرقاق الجلد أسفل الجبيرة",
+                p3Title: "3. التنميل (Paresthesia)", p3Desc: "تنميل أو وخز في الأصابع",
+                p4Title: "4. الشلل (Paralysis)", p4Desc: "ضعف أو عدم القدرة على تحريك الأصابع",
+                p5Title: "5. غياب النبض (Pulselessness)", p5Desc: "ضعف النبض أو عودة الامتلاء الشعري >3 ثوانٍ",
+                p6Title: "6. البرودة (Poikilothermia)", p6Desc: "برودة الطرف أسفل الجبيرة",
+                newAssessmentTitle: "تقييم جديد للكسور والجبائر",
+                newAssessmentSubtitle: "وثّق بيانات المريض، الفحص الوعائي العصبي (6 P's)، سلامة الجبيرة، ومؤشرات السلامة.",
+                completionScore: "نسبة الإنجاز",
+                saveAssessment: "حفظ التقييم",
+                acsAlertTitle: "تنبيه حرج: اشتباه متلازمة الحيز الحادة (Compartment Syndrome)",
+                acsAlertDesc: "تم رصد علامة حرجة أو أكثر في الفحص الوعائي العصبي. يجب إبلاغ الطبيب/جراح العظام فوراً، وتخفيف الضمادات الضاغطة حسب التوجيه، وإبقاء الطرف بمستوى القلب.",
+                assessmentDetails: "تفاصيل التقييم",
+                patientLabel: "رمز المريض / الحالة",
+                studentName: "اسم الطالب",
+                age: "العمر",
+                sex: "الجنس",
+                male: "ذكر",
+                female: "أنثى",
+                date: "تاريخ التقييم",
+                unit: "القسم السريري",
+                fractureCastType: "موقع الكسر ونوع الجبيرة",
+                clinicalNotes: "ملاحظات سريرية",
+                statusNormal: "طبيعي",
+                statusAbnormal: "غير طبيعي / حرج",
+                statusNA: "لم يتم تقييمه",
+                notePlaceholder: "النتيجة / ملاحظة...",
+                vitalsTitle: "العلامات الحيوية ومراقبة الألم",
+                vitalsSubtitle: "أدخل القيم المقاسة. التنبيهات هي إرشادات تعليمية لمضاعفات الكسور وليست تشخيصاً طبياً.",
+                hrLabel: "معدل النبض (نبضة/دقيقة)",
+                tempLabel: "درجة الحرارة (°م)",
+                rrLabel: "معدل التنفس (نفس/دقيقة)",
+                spo2Label: "تشبع الأكسجين (%)",
+                sbpLabel: "الضغط الانقباضي (mmHg)",
+                dbpLabel: "الضغط الانبساطي (mmHg)",
+                painLabel: "شدة الألم (/10)",
+                clinicalAlerts: "التنبيهات السريرية",
+                noThresholdAlerts: "لم يتم رصد قيم خارج المعدل الطبيعي. يجب تفسير القيم ضمن السياق السريري دائماً.",
+                goToChecklist: "الانتقال لقائمة التقييم ←",
+                recordsTitle: "سجلات التقييم",
+                recordsSubtitle: "مستودع منظم للتقييمات المحفوظة محلياً على هذا الجهاز.",
+                newBtn: "+ جديد",
+                exportCsv: "تصدير CSV",
+                printRecords: "طباعة",
+                searchRecords: "ابحث برمز الحالة أو الطالب أو الكسر...",
+                noRecordsYet: "لا توجد تقييمات محفوظة بعد. ابدأ تقييمك الأول أو حمّل حالة تدريبية.",
+                viewBtn: "عرض",
+                deleteBtn: "حذف",
+                casesTitle: "حالات تدريبية",
+                casesSubtitle: "استخدم هذه السيناريوهات الوهمية للتدرب على الفحص الوعائي العصبي والتفكير السريري.",
+                loadCaseBtn: "تحميل الحالة التدريبية",
+                instructorTitle: "مراجعة المشرف",
+                instructorSubtitle: "استعرض تقييمات الطلبة المحفوظة، تحقق من دقة الرصد، وقدّم تغذية راجعة بنائية.",
+                statTotalRecords: "إجمالي السجلات",
+                statAvgCompletion: "متوسط الإنجاز %",
+                statTotalCritical: "إجمالي النتائج الحرجة",
+                feedbackLabel: "ملاحظات المشرف",
+                statusApproved: "معتمد",
+                statusRevision: "يحتاج مراجعة",
+                statusPending: "بانتظار المراجعة",
+                saveFeedbackBtn: "حفظ التقييم",
+                settingsTitle: "الإعدادات والبيانات",
+                settingsSubtitle: "إدارة اللغة، النسخ الاحتياطية المحلية، وضوابط الخصوصية التعليمية.",
+                languagePref: "اللغة / Language",
+                languagePrefDesc: "التبديل بين العربية (RTL) والإنجليزية (LTR).",
+                privacyDataTitle: "الخصوصية وإدارة البيانات",
+                privacyDataDesc: "تُحفظ السجلات محلياً في متصفح هذا الجهاز فقط. يُنصح بتصدير نسخة احتياطية بانتظام وتجنب إدخال أي بيانات مرضى حقيقية.",
+                exportBackup: "تصدير نسخة احتياطية (JSON)",
+                importBackup: "استيراد نسخة احتياطية",
+                clearData: "مسح البيانات المحلية",
+                footerTag: "AssessTrack: نسخة الكسور والجبائر — رفيق مهارات سريرية تعليمي • ليس جهازاً تشخيصياً",
+                footerDisclaimer: "للدعم التعليمي فقط. ليس جهازاً تشخيصياً ولا بديلاً عن الحكم السريري أو إشراف المدرب أو سياسات المنشأة الصحية.",
+                close: "إغلاق",
+                msgSaved: "تم حفظ التقييم بنجاح!",
+                msgLoadedCase: "تم تحميل الحالة التدريبية في نموذجي التقييم والعلامات الحيوية.",
+                msgDeleted: "تم حذف السجل.",
+                msgFeedbackSaved: "تم حفظ ملاحظات المشرف.",
+                msgExported: "تم تنزيل النسخة الاحتياطية بنجاح.",
+                msgImported: "تم استيراد البيانات بنجاح.",
+                msgCleared: "تم مسح جميع البيانات المحلية.",
+                confirmDeleteTitle: "حذف السجل",
+                confirmDeleteMsg: "هل أنت متأكد من حذف سجل التقييم هذا؟",
+                confirmClearTitle: "مسح جميع البيانات المحلية",
+                confirmClearMsg: "سيؤدي هذا إلى حذف جميع التقييمات المحفوظة في هذا المتصفح نهائياً."
+            }
+        };
+
+        /* Structured Fracture & Cast Checklist Systems */
+        const CHECKLIST_SYSTEMS = [
+            {
+                id: 'general',
+                titleEn: 'General & Fracture Survey',
+                titleAr: 'التقييم العام وتقييم الكسر',
+                descEn: 'Mechanism of injury, pain, deformity, mobility & comfort',
+                descAr: 'آلية الإصابة، الألم، التشوه، الحركة والراحة',
+                items: [
+                    { id: 'gen_1', en: 'Mechanism of injury & fracture type (open/closed)', ar: 'آلية الإصابة ونوع الكسر (مفتوح/مغلق)' },
+                    { id: 'gen_2', en: 'Pain: location, intensity (/10), and character', ar: 'الألم: الموقع، الشدة (/10)، والطبيعة' },
+                    { id: 'gen_3', en: 'Deformity, swelling, or bruising around site', ar: 'التشوه، التورم، أو الكدمات حول موقع الإصابة' },
+                    { id: 'gen_4', en: 'Mobility, posture, and signs of distress', ar: 'القدرة على الحركة، الوضعية، وعلامات الضيق' },
+                    { id: 'gen_5', en: 'Patient comfort & analgesia effectiveness', ar: 'راحة المريض وفعالية المسكنات' }
+                ]
+            },
+            {
+                id: 'neurovascular',
+                titleEn: "Neurovascular Assessment — The 6 P's",
+                titleAr: "التقييم الوعائي العصبي — العلامات الست (6 P's)",
+                descEn: 'Critical screening for Acute Compartment Syndrome (ACS)',
+                descAr: 'فحص حرج للكشف المبكر عن متلازمة الحيز الحادة',
+                items: [
+                    { id: 'nv_1', en: 'Pain on passive stretch (CRITICAL RED FLAG)', ar: 'ألم مع التمدد السلبي للأصابع (علامة خطر حرجة)', critical: true },
+                    { id: 'nv_2', en: 'Pallor / skin color distal to cast', ar: 'الشحوب / لون الجلد أسفل الجبيرة' },
+                    { id: 'nv_3', en: 'Paresthesia (numbness, tingling, pins & needles)', ar: 'التنميل أو الوخز (Paresthesia)', critical: true },
+                    { id: 'nv_4', en: 'Paralysis / distal motor movement & strength', ar: 'الشلل / القدرة على تحريك الأصابع وقوة العضلات', critical: true },
+                    { id: 'nv_5', en: 'Pulselessness / capillary refill (>3 seconds)', ar: 'غياب أو ضعف النبض / زمن الامتلاء الشعري (>3 ثوانٍ)', critical: true },
+                    { id: 'nv_6', en: 'Poikilothermia (skin temperature distal to cast)', ar: 'البرودة / حرارة الجلد أسفل الجبيرة' }
+                ]
+            },
+            {
+                id: 'cast_care',
+                titleEn: 'Cast Inspection & Care',
+                titleAr: 'فحص الجبيرة والعناية بها',
+                descEn: 'Integrity, edges, infection signs, elevation & skin around cast',
+                descAr: 'سلامة الجبيرة، الحواف، علامات العدوى، رفع الطرف والجلد المحيط',
+                items: [
+                    { id: 'cc_1', en: 'Cast dryness, integrity, indentations, or cracks', ar: 'جفاف الجبيرة وسلامتها وعدم وجود تشققات أو ضغط' },
+                    { id: 'cc_2', en: 'Rough edges checked & petaling applied if needed', ar: 'فحص الحواف الخشنة وتبطينها (Petaling) عند الحاجة' },
+                    { id: 'cc_3', en: 'Foul odor, drainage, or warm "hot spots" (infection)', ar: 'رائحة كريهة، إفرازات، أو بقع دافئة (علامات عدوى)' },
+                    { id: 'cc_4', en: 'Proper limb elevation above heart level', ar: 'رفع الطرف المصاب فوق مستوى القلب بشكل صحيح' },
+                    { id: 'cc_5', en: 'Skin condition at cast edges (redness/breakdown)', ar: 'حالة الجلد عند حواف الجبيرة (احمرار/تقرح)' }
+                ]
+            },
+            {
+                id: 'respiratory',
+                titleEn: 'Respiratory & Fat Embolism Screening',
+                titleAr: 'الجهاز التنفسي وفحص الانصمام الدهني',
+                descEn: 'Essential for long bone fractures (femur/tibia)',
+                descAr: 'ضروري لكسور العظام الطويلة (الفخذ/الساق)',
+                items: [
+                    { id: 'resp_1', en: 'Respiratory rate, depth, and pattern', ar: 'معدل وعمق ونمط التنفس' },
+                    { id: 'resp_2', en: 'Work of breathing & accessory muscle use', ar: 'مجهود التنفس واستخدام العضلات المساعدة' },
+                    { id: 'resp_3', en: 'Oxygen saturation (SpO2) stability', ar: 'استقرار نسبة تشبع الأكسجين (SpO2)' },
+                    { id: 'resp_4', en: 'Petechial rash (chest/neck) or acute confusion check', ar: 'فحص الطفح النقطي (الصدر/الرقبة) أو التشوش المفاجئ' }
+                ]
+            },
+            {
+                id: 'msk_safety',
+                titleEn: 'Musculoskeletal & Patient Safety',
+                titleAr: 'الجهاز العضلي الهيكلي وسلامة المريض',
+                descEn: 'ROM, isometric exercises, assistive devices & fall prevention',
+                descAr: 'مدى الحركة، تمارين الشد العضلي، الأدوات المساعدة ومنع السقوط',
+                items: [
+                    { id: 'msk_1', en: 'Joint mobility above and below the cast', ar: 'حركة المفاصل أعلى وأسفل الجبيرة' },
+                    { id: 'msk_2', en: 'Isometric exercises taught & performed', ar: 'تعليم وأداء التمارين متساوية القياس (Isometric)' },
+                    { id: 'msk_3', en: 'Assistive devices (crutches/walker) safe use', ar: 'الاستخدام الآمن للأدوات المساعدة (العكازات/المشاية)' },
+                    { id: 'msk_4', en: 'Fall risk assessment & environmental safety', ar: 'تقييم خطر السقوط وسلامة البيئة المحيطة' }
+                ]
+            },
+            {
+                id: 'final_review',
+                titleEn: 'Final Review & Documentation',
+                titleAr: 'المراجعة النهائية والتوثيق',
+                descEn: 'Priorities, escalation, and discharge teaching',
+                descAr: 'الأولويات التمريضية، التصعيد، وتثقيف المريض عند الخروج',
+                items: [
+                    { id: 'fin_1', en: 'Compartment syndrome risk summary documented', ar: 'توثيق ملخص خطر متلازمة الحيز' },
+                    { id: 'fin_2', en: 'Priority nursing actions & physician escalation', ar: 'الإجراءات التمريضية ذات الأولوية وإبلاغ الطبيب' },
+                    { id: 'fin_3', en: 'Discharge teaching (keep cast dry, no objects inside)', ar: 'تثقيف المريض (إبقاء الجبيرة جافة، عدم إدخال أجسام)' }
+                ]
+            }
+        ];
+
+        const PRACTICE_CASES = [
+            {
+                id: 'case_acs',
+                badgeEn: 'Critical Risk', badgeAr: 'خطر حرج',
+                badgeClass: 'bg-red-100 text-red-800 border-red-200',
+                titleEn: 'Acute Compartment Syndrome Risk',
+                titleAr: 'خطر متلازمة الحيز الحادة',
+                subEn: 'Tibial Fracture • Long Leg Plaster Cast',
+                subAr: 'كسر في عظم الساق • جبيرة ساق طويلة',
+                descEn: '26yo male with severe escalating pain (9/10) unrelieved by analgesics, pain on passive toe stretch, numbness, and delayed capillary refill (>4s).',
+                descAr: 'شاب 26 سنة يعاني من ألم شديد متزايد (9/10) لا يستجيب للمسكنات، ألم مع تحريك الأصابع سلبياً، تنميل، وتأخر في الامتلاء الشعري (>4 ثوانٍ).',
+                data: {
+                    patient: 'Case-ACS-01', age: 26, sex: 'Male', unit: 'Orthopedic Ward',
+                    cast: 'Right Tibial Fracture - Long Leg Plaster Cast',
+                    notes: 'Severe pain unrelieved by IV morphine. Pain worsens on passive stretch of toes. Suspected Acute Compartment Syndrome.',
+                    vitals: { hr: 118, temp: 37.1, rr: 24, spo2: 96, sbp: 138, dbp: 86, pain: 9 },
+                    checklist: {
+                        'gen_2': { status: 'abnormal', note: '9/10 severe throbbing pain unrelieved by analgesia' },
+                        'nv_1': { status: 'abnormal', note: 'Severe pain on passive stretch of toes' },
+                        'nv_3': { status: 'abnormal', note: 'Numbness and tingling reported in toes' },
+                        'nv_5': { status: 'abnormal', note: 'Capillary refill 4-5 seconds, diminished pedal pulse' },
+                        'nv_2': { status: 'abnormal', note: 'Toes appear pale' }
+                    }
+                }
+            },
+            {
+                id: 'case_infection',
+                badgeEn: 'Moderate Alert', badgeAr: 'تنبيه متوسط',
+                badgeClass: 'bg-amber-100 text-amber-800 border-amber-200',
+                titleEn: 'Cast Infection / Skin Breakdown',
+                titleAr: 'عدوى داخل الجبيرة / تقرح جلدي',
+                subEn: 'Distal Radius Fracture • Short Arm Cast',
+                subAr: 'كسر أسفل عظم الكعبرة • جبيرة ذراع قصيرة',
+                descEn: '54yo female, post-op day 4, reporting foul odor coming from cast, warm "hot spot" over wrist, and mild fever (38.3°C).',
+                descAr: 'سيدة 54 سنة، اليوم الرابع بعد العملية، تشكو من رائحة كريهة من الجبيرة، بقعة دافئة فوق المعصم، وارتفاع طفيف بالحرارة (38.3°م).',
+                data: {
+                    patient: 'Case-INF-02', age: 54, sex: 'Female', unit: 'Surgical Orthopedic Unit',
+                    cast: 'Left Distal Radius - Short Arm Cast',
+                    notes: 'Foul odor and warm spot palpated on cast surface. Mild fever noted. Preparing for cast windowing/inspection.',
+                    vitals: { hr: 104, temp: 38.3, rr: 20, spo2: 98, sbp: 124, dbp: 78, pain: 5 },
+                    checklist: {
+                        'cc_3': { status: 'abnormal', note: 'Foul odor and warm hot spot over wrist area' },
+                        'cc_5': { status: 'abnormal', note: 'Erythema noted at cast edge' },
+                        'nv_1': { status: 'normal', note: 'No pain on passive stretch' },
+                        'nv_5': { status: 'normal', note: 'Capillary refill < 2 seconds, strong radial pulse' }
+                    }
+                }
+            },
+            {
+                id: 'case_routine',
+                badgeEn: 'Stable Follow-Up', badgeAr: 'متابعة مستقرة',
+                badgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+                titleEn: 'Routine Stable Cast Check',
+                titleAr: 'فحص روتيني مستقر للجبيرة',
+                subEn: 'Ankle Fracture • Fiberglass Cast',
+                subAr: 'كسر في الكاحل • جبيرة فايبرجلاس',
+                descEn: '32yo male attending routine follow-up. Intact clean fiberglass cast, normal 6 P’s, mild swelling improving with elevation.',
+                descAr: 'شاب 32 سنة في زيارة متابعة روتينية. جبيرة فايبرجلاس سليمة ونظيفة، جميع علامات 6 P\'s طبيعية، تورم خفيف يتحسن برفع القدم.',
+                data: {
+                    patient: 'Case-RTN-03', age: 32, sex: 'Male', unit: 'Orthopedic Outpatient Clinic',
+                    cast: 'Right Ankle - Fiberglass Walking Cast',
+                    notes: 'Routine follow-up. Patient verbalizes understanding of cast care instructions.',
+                    vitals: { hr: 74, temp: 36.8, rr: 16, spo2: 99, sbp: 118, dbp: 76, pain: 2 },
+                    checklist: {
+                        'nv_1': { status: 'normal', note: 'No pain on passive stretch' },
+                        'nv_2': { status: 'normal', note: 'Pink distal skin' },
+                        'nv_3': { status: 'normal', note: 'Sensation intact' },
+                        'nv_4': { status: 'normal', note: 'Moves toes freely' },
+                        'nv_5': { status: 'normal', note: 'Capillary refill < 2 seconds' },
+                        'nv_6': { status: 'normal', note: 'Warm toes bilaterally' },
+                        'cc_1': { status: 'normal', note: 'Fiberglass cast intact and dry' }
+                    }
+                }
+            }
+        ];
+
+        /* =====================================================================
+           2. INITIALIZATION & STORAGE
+           ===================================================================== */
+        function initApp() {
+            loadRecords();
+            // Set default date to today
+            document.getElementById('meta-date').valueAsDate = new Date();
+            renderNavTabs();
+            renderChecklistSystems();
+            renderPracticeCases();
+            applyTranslations();
+            updateDashboardKPIs();
+            updateLiveScore();
+        }
+
+        function loadRecords() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                appState.records = Array.isArray(parsed) ? parsed.filter(r => r && typeof r === 'object' && r.id && r.stats) : [];
+            } catch (e) {
+                appState.records = [];
+            }
+        }
+
+        function persistRecords() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState.records));
+            } catch (e) {
+                showToast('Could not save to localStorage.', 'error');
+            }
+        }
+
+
+        function startNewAssessment() {
+            appState.currentChecklist = {};
+            const ids = ['meta-patient','meta-student','meta-age','meta-unit','meta-cast','meta-notes',
+                         'vs-hr','vs-temp','vs-rr','vs-spo2','vs-sbp','vs-dbp','vs-pain'];
+            ids.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.value = '';
+            });
+            document.getElementById('meta-sex').value = 'Male';
+            document.getElementById('meta-date').valueAsDate = new Date();
+            appState.openAccordions = { general: true, neurovascular: true };
+            renderChecklistSystems();
+            updateLiveScore();
+            evaluateVitalSigns();
+            switchTab('assessment');
+        }
+
+        function exportRecordsCSV() {
+            const rows = [
+                ['Date','Case label','Student','Age','Sex','Unit','Fracture / cast','Completion %','Abnormal findings','Instructor status','Instructor feedback']
+            ];
+            appState.records.forEach(r => rows.push([
+                r.date, r.patient, r.student, r.age, r.sex, r.unit, r.cast,
+                r.stats?.pct ?? 0, r.stats?.abnormal ?? 0, r.instructorStatus || 'Pending',
+                r.instructorFeedback || ''
+            ]));
+            const csv = rows.map(row => row.map(value => '"' + String(value ?? '').replace(/"/g, '""') + '"').join(',')).join('\\r\\n');
+            const blob = new Blob(['\\ufeff' + csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `AssessTrack_Records_${new Date().toISOString().slice(0,10)}.csv`;
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            showToast(appState.lang === 'ar' ? 'تم تصدير السجلات بصيغة CSV.' : 'Records exported as CSV.', 'success');
+        }
+
+        /* =====================================================================
+           3. NAVIGATION, LANGUAGE & MODE
+           ===================================================================== */
+        function renderNavTabs() {
+            const t = I18N[appState.lang];
+            const tabs = [
+                { id: 'dashboard', label: t.tabDashboard, icon: 'M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6' },
+                { id: 'assessment', label: t.tabAssessment, icon: 'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4' },
+                { id: 'vitals', label: t.tabVitals, icon: 'M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z' },
+                { id: 'records', label: t.tabRecords, icon: 'M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z' },
+                { id: 'cases', label: t.tabCases, icon: 'M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z' },
+                { id: 'instructor', label: t.tabInstructor, icon: 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z' },
+                { id: 'settings', label: t.tabSettings, icon: 'M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z' }
+            ];
+            const container = document.getElementById('nav-tabs');
+            container.innerHTML = tabs.map(tab => {
+                const active = appState.activeTab === tab.id;
+                return `
+                    <button onclick="switchTab('${tab.id}')" class="shrink-0 flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition ${
+                        active ? 'bg-teal-50 text-brand-primary border border-teal-200' : 'text-slate-600 hover:bg-slate-100 border border-transparent'
+                    }">
+                        <svg class="w-4 h-4 ${active ? 'text-brand-primary' : 'text-slate-400'}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="${tab.icon}"/></svg>
+                        <span>${tab.label}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function switchTab(tabId) {
+            appState.activeTab = tabId;
+            ['dashboard', 'assessment', 'vitals', 'records', 'cases', 'instructor', 'settings'].forEach(id => {
+                const el = document.getElementById('view-' + id);
+                if (el) el.classList.toggle('hidden', id !== tabId);
+            });
+            renderNavTabs();
+            if (tabId === 'dashboard') updateDashboardKPIs();
+            if (tabId === 'records') renderRecordsTable();
+            if (tabId === 'instructor') renderInstructorReview();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleLanguage() {
+            appState.lang = appState.lang === 'en' ? 'ar' : 'en';
+            document.documentElement.lang = appState.lang;
+            document.documentElement.dir = appState.lang === 'ar' ? 'rtl' : 'ltr';
+            applyTranslations();
+            renderNavTabs();
+            renderChecklistSystems();
+            renderPracticeCases();
+            renderRecordsTable();
+            renderInstructorReview();
+            evaluateVitalSigns();
+            updateLiveScore();
+        }
+
+        function toggleMode() {
+            appState.mode = appState.mode === 'student' ? 'instructor' : 'student';
+            applyTranslations();
+            if (appState.mode === 'instructor') {
+                switchTab('instructor');
+            }
+        }
+
+        function applyTranslations() {
+            const t = I18N[appState.lang];
+            document.getElementById('lang-toggle-label').textContent = appState.lang === 'en' ? 'العربية' : 'English';
+            document.getElementById('settings-lang-label').textContent = appState.lang === 'en' ? 'العربية' : 'English';
+            document.getElementById('mode-toggle-label').textContent = appState.mode === 'student' ? t.modeStudent : t.modeInstructor;
+            const searchBox = document.getElementById('records-search');
+            if (searchBox) {
+                searchBox.placeholder = t.searchRecords;
+                searchBox.setAttribute('aria-label', t.searchRecords);
+            }
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (t[key]) el.textContent = t[key];
+            });
+        }
+
+        /* =====================================================================
+           4. CHECKLIST RENDERING & SCORING
+           ===================================================================== */
+        function getTotalChecklistItems() {
+            return CHECKLIST_SYSTEMS.reduce((sum, sys) => sum + sys.items.length, 0);
+        }
+
+        function toggleAccordion(sysId) {
+            appState.openAccordions[sysId] = !appState.openAccordions[sysId];
+            renderChecklistSystems();
+        }
+
+        function setItemStatus(itemId, status) {
+            if (!appState.currentChecklist[itemId]) {
+                appState.currentChecklist[itemId] = { status: status, note: '' };
+            } else {
+                appState.currentChecklist[itemId].status = status;
+            }
+            renderChecklistSystems();
+            updateLiveScore();
+        }
+
+        function setItemNote(itemId, note) {
+            if (!appState.currentChecklist[itemId]) {
+                appState.currentChecklist[itemId] = { status: 'na', note: note };
+            } else {
+                appState.currentChecklist[itemId].note = note;
+            }
+        }
+
+        function renderChecklistSystems() {
+            const t = I18N[appState.lang];
+            const isAr = appState.lang === 'ar';
+            const container = document.getElementById('checklist-systems-container');
+
+            container.innerHTML = CHECKLIST_SYSTEMS.map(sys => {
+                const isOpen = !!appState.openAccordions[sys.id];
+                const completedCount = sys.items.filter(i => {
+                    const st = appState.currentChecklist[i.id]?.status;
+                    return st === 'normal' || st === 'abnormal';
+                }).length;
+                const abnormalCount = sys.items.filter(i => appState.currentChecklist[i.id]?.status === 'abnormal').length;
+
+                return `
+                    <div class="bg-white rounded-2xl border ${abnormalCount > 0 ? 'border-red-300' : 'border-brand-border'} shadow-xs overflow-hidden">
+                        <button onclick="toggleAccordion('${sys.id}')" class="w-full px-5 py-4 flex items-center justify-between gap-4 text-start hover:bg-slate-50 transition">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h3 class="font-bold text-brand-dark text-sm sm:text-base">${isAr ? sys.titleAr : sys.titleEn}</h3>
+                                    <span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-teal-50 text-brand-primary border border-teal-200">${completedCount}/${sys.items.length}</span>
+                                    ${abnormalCount > 0 ? `<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-red-100 text-red-700 border border-red-200">${abnormalCount} !</span>` : ''}
+                                </div>
+                                <p class="text-xs text-slate-500 mt-0.5">${isAr ? sys.descAr : sys.descEn}</p>
+                            </div>
+                            <svg class="w-5 h-5 text-slate-400 shrink-0 transition-transform ${isOpen ? 'rotate-180' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                        ${isOpen ? `
+                            <div class="border-t border-slate-100 divide-y divide-slate-100 px-5 py-2">
+                                ${sys.items.map(item => {
+                                    const entry = appState.currentChecklist[item.id] || { status: '', note: '' };
+                                    const isCritFlag = item.critical && entry.status === 'abnormal';
+                                    return `
+                                        <div class="py-3.5 space-y-2.5">
+                                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                                                <div class="text-sm font-medium ${isCritFlag ? 'text-red-700 font-bold' : 'text-slate-800'} flex items-center gap-2">
+                                                    <span>${isAr ? item.ar : item.en}</span>
+                                                    ${isCritFlag ? `<span class="w-2.5 h-2.5 rounded-full bg-red-600 animate-pulse shrink-0"></span>` : ''}
+                                                </div>
+                                                <div class="flex items-center gap-1.5 shrink-0">
+                                                    <button onclick="setItemStatus('${item.id}', 'normal')" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${
+                                                        entry.status === 'normal' ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-600 border-slate-300 hover:bg-emerald-50'
+                                                    }">${t.statusNormal}</button>
+                                                    <button onclick="setItemStatus('${item.id}', 'abnormal')" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${
+                                                        entry.status === 'abnormal' ? 'bg-red-600 text-white border-red-600' : 'bg-white text-slate-600 border-slate-300 hover:bg-red-50'
+                                                    }">${t.statusAbnormal}</button>
+                                                    <button onclick="setItemStatus('${item.id}', 'na')" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${
+                                                        entry.status === 'na' ? 'bg-slate-600 text-white border-slate-600' : 'bg-white text-slate-500 border-slate-300 hover:bg-slate-100'
+                                                    }">${t.statusNA}</button>
+                                                </div>
+                                            </div>
+                                            <input type="text" value="${escapeHtml(entry.note || '')}" oninput="setItemNote('${item.id}', this.value)"
+                                                placeholder="${t.notePlaceholder}"
+                                                class="w-full rounded-xl border ${isCritFlag ? 'border-red-300 bg-red-50/40' : 'border-slate-200 bg-slate-50'} px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-brand-primary/30 focus:bg-white">
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function updateLiveScore() {
+            const total = getTotalChecklistItems();
+            let completed = 0;
+            let abnormal = 0;
+            let criticalAcs = false;
+
+            CHECKLIST_SYSTEMS.forEach(sys => {
+                sys.items.forEach(item => {
+                    const st = appState.currentChecklist[item.id]?.status;
+                    if (st === 'normal' || st === 'abnormal') completed++;
+                    if (st === 'abnormal') {
+                        abnormal++;
+                        if (item.critical) criticalAcs = true;
+                    }
+                });
+            });
+
+            const pct = total > 0 ? Math.round((completed / total) * 100) : 0;
+            document.getElementById('live-score-text').textContent = `${pct}% (${completed}/${total})`;
+            document.getElementById('live-score-bar').style.width = `${pct}%`;
+
+            const banner = document.getElementById('acs-warning-banner');
+            banner.classList.toggle('hidden', !criticalAcs);
+            return { total, completed, abnormal, pct };
+        }
+
+        /* =====================================================================
+           5. VITAL SIGNS SCREENING
+           ===================================================================== */
+        function evaluateVitalSigns() {
+            const isAr = appState.lang === 'ar';
+            const hr = parseFloat(document.getElementById('vs-hr').value);
+            const temp = parseFloat(document.getElementById('vs-temp').value);
+            const rr = parseFloat(document.getElementById('vs-rr').value);
+            const spo2 = parseFloat(document.getElementById('vs-spo2').value);
+            const sbp = parseFloat(document.getElementById('vs-sbp').value);
+            const pain = parseFloat(document.getElementById('vs-pain').value);
+
+            const alerts = [];
+
+            if (!isNaN(pain) && pain >= 7) {
+                alerts.push({
+                    level: 'red',
+                    text: isAr
+                        ? 'ألم شديد (≥7/10): اشتباه متلازمة الحيز الحادة (Compartment Syndrome) أو عدم ثبات الكسر.'
+                        : 'Severe Pain (≥7/10): Screen immediately for Acute Compartment Syndrome or unstable fracture.'
+                });
+            }
+            if (!isNaN(temp) && temp >= 38.0) {
+                alerts.push({
+                    level: 'amber',
+                    text: isAr
+                        ? 'ارتفاع حرارة (≥38.0°م): قد يشير إلى عدوى داخل الجبيرة أو في موقع الجرح.'
+                        : 'Fever (≥38.0°C): Possible cast/wound infection (check for foul odor or hot spots).'
+                });
+            }
+            if (!isNaN(hr) && hr > 100 && !isNaN(temp) && temp >= 38.0) {
+                alerts.push({
+                    level: 'red',
+                    text: isAr
+                        ? 'تسرع نبض مع حرارة: مؤشر قوي لعدوى جهازية أو إنتان (Sepsis).'
+                        : 'Tachycardia + Fever: Strong screening prompt for systemic infection / sepsis.'
+                });
+            } else if (!isNaN(hr) && hr > 100) {
+                alerts.push({
+                    level: 'amber',
+                    text: isAr
+                        ? 'تسرع نبض (>100): قد ينتج عن الألم الشديد أو النزيف أو القلق.'
+                        : 'Tachycardia (>100 bpm): Assess for severe pain, hypovolemia, or anxiety.'
+                });
+            }
+            if ((!isNaN(spo2) && spo2 < 94) || (!isNaN(rr) && rr > 22)) {
+                alerts.push({
+                    level: 'red',
+                    text: isAr
+                        ? 'نقص أكسجة / تسرع تنفس: اشتباه متلازمة الانصمام الدهني (Fat Embolism) في كسور العظام الطويلة!'
+                        : 'Hypoxia / Tachypnea: Screen urgently for Fat Embolism Syndrome (especially in long bone fractures)!'
+                });
+            }
+            if (!isNaN(sbp) && sbp < 90) {
+                alerts.push({
+                    level: 'red',
+                    text: isAr
+                        ? 'هبوط ضغط (<90): اشتباه صدمة نقص حجم الدم أو نزيف داخلي.'
+                        : 'Hypotension (SBP <90 mmHg): Possible hemorrhagic shock or hypovolemia.'
+                });
+            }
+
+            const container = document.getElementById('vitals-alerts-list');
+            if (alerts.length === 0) {
+                container.innerHTML = `<p class="text-slate-600">${I18N[appState.lang].noThresholdAlerts}</p>`;
+            } else {
+                container.innerHTML = alerts.map(a => `
+                    <div class="px-3.5 py-2.5 rounded-xl text-xs font-semibold border ${
+                        a.level === 'red' ? 'bg-red-50 text-red-800 border-red-200' : 'bg-amber-50 text-amber-800 border-amber-200'
+                    }">${a.text}</div>
+                `).join('');
+            }
+        }
+
+        /* =====================================================================
+           6. PRACTICE CASES
+           ===================================================================== */
+        function renderPracticeCases() {
+            const isAr = appState.lang === 'ar';
+            const t = I18N[appState.lang];
+            const grid = document.getElementById('practice-cases-grid');
+            grid.innerHTML = PRACTICE_CASES.map(c => `
+                <div class="bg-slate-50/70 rounded-2xl border border-brand-border p-5 flex flex-col justify-between card-hover">
+                    <div>
+                        <span class="inline-block px-2.5 py-1 rounded-full text-xs font-bold border ${c.badgeClass} mb-3">${isAr ? c.badgeAr : c.badgeEn}</span>
+                        <h3 class="font-bold text-brand-dark text-base mb-1">${isAr ? c.titleAr : c.titleEn}</h3>
+                        <p class="text-xs font-semibold text-brand-primary mb-2.5">${isAr ? c.subAr : c.subEn}</p>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-5">${isAr ? c.descAr : c.descEn}</p>
+                    </div>
+                    <button onclick="loadPracticeCase('${c.id}')" class="w-full py-2.5 rounded-xl bg-brand-primary hover:bg-brand-hover text-white text-sm font-semibold transition">
+                        ${t.loadCaseBtn}
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function loadPracticeCase(caseId) {
+            const c = PRACTICE_CASES.find(x => x.id === caseId);
+            if (!c) return;
+            const d = c.data;
+            document.getElementById('meta-patient').value = d.patient;
+            document.getElementById('meta-age').value = d.age;
+            document.getElementById('meta-sex').value = d.sex;
+            document.getElementById('meta-unit').value = d.unit;
+            document.getElementById('meta-cast').value = d.cast;
+            document.getElementById('meta-notes').value = d.notes;
+
+            document.getElementById('vs-hr').value = d.vitals.hr;
+            document.getElementById('vs-temp').value = d.vitals.temp;
+            document.getElementById('vs-rr').value = d.vitals.rr;
+            document.getElementById('vs-spo2').value = d.vitals.spo2;
+            document.getElementById('vs-sbp').value = d.vitals.sbp;
+            document.getElementById('vs-dbp').value = d.vitals.dbp;
+            document.getElementById('vs-pain').value = d.vitals.pain;
+
+            appState.currentChecklist = JSON.parse(JSON.stringify(d.checklist));
+            appState.openAccordions['neurovascular'] = true;
+            appState.openAccordions['cast_care'] = true;
+
+            renderChecklistSystems();
+            evaluateVitalSigns();
+            updateLiveScore();
+            showToast(I18N[appState.lang].msgLoadedCase, 'success');
+            switchTab('assessment');
+        }
+
+        /* =====================================================================
+           7. SAVE, RECORDS & INSTRUCTOR REVIEW
+           ===================================================================== */
+        function saveCurrentAssessment() {
+            const score = updateLiveScore();
+            const record = {
+                id: 'rec_' + Date.now(),
+                savedAt: new Date().toISOString(),
+                patient: document.getElementById('meta-patient').value.trim() || 'Unnamed Case',
+                student: document.getElementById('meta-student').value.trim() || 'Student',
+                age: document.getElementById('meta-age').value,
+                sex: document.getElementById('meta-sex').value,
+                date: document.getElementById('meta-date').value || new Date().toISOString().split('T')[0],
+                unit: document.getElementById('meta-unit').value.trim() || 'Orthopedic',
+                cast: document.getElementById('meta-cast').value.trim() || 'N/A',
+                notes: document.getElementById('meta-notes').value.trim(),
+                vitals: {
+                    hr: document.getElementById('vs-hr').value,
+                    temp: document.getElementById('vs-temp').value,
+                    rr: document.getElementById('vs-rr').value,
+                    spo2: document.getElementById('vs-spo2').value,
+                    sbp: document.getElementById('vs-sbp').value,
+                    dbp: document.getElementById('vs-dbp').value,
+                    pain: document.getElementById('vs-pain').value
+                },
+                checklist: JSON.parse(JSON.stringify(appState.currentChecklist)),
+                stats: score,
+                instructorStatus: 'Pending',
+                instructorFeedback: ''
+            };
+
+            appState.records.unshift(record);
+            persistRecords();
+            updateDashboardKPIs();
+            showToast(I18N[appState.lang].msgSaved, 'success');
+            switchTab('records');
+        }
+
+        function updateDashboardKPIs() {
+            const totalRecords = appState.records.length;
+            const completedCount = appState.records.filter(r => r.stats.pct >= 80).length;
+            const avgPct = totalRecords > 0
+                ? Math.round(appState.records.reduce((s, r) => s + r.stats.pct, 0) / totalRecords)
+                : 0;
+            const totalAbnormal = appState.records.reduce((s, r) => s + (r.stats.abnormal || 0), 0);
+
+            document.getElementById('kpi-completed').textContent = completedCount;
+            document.getElementById('kpi-saved').textContent = totalRecords;
+            document.getElementById('kpi-completion').textContent = `${avgPct}%`;
+            document.getElementById('kpi-abnormal').textContent = totalAbnormal;
+        }
+
+        function renderRecordsTable() {
+            const t = I18N[appState.lang];
+            const container = document.getElementById('records-list-container');
+            if (appState.records.length === 0) {
+                container.innerHTML = `<div class="text-center py-12 text-sm text-slate-500 border border-dashed border-slate-300 rounded-xl">${t.noRecordsYet}</div>`;
+                return;
+            }
+
+            const searchTerm = (document.getElementById('records-search')?.value || '').trim().toLowerCase();
+            const visibleRecords = appState.records.filter(r =>
+                [r.patient, r.student, r.cast, r.unit, r.date].some(v => String(v || '').toLowerCase().includes(searchTerm))
+            );
+            if (visibleRecords.length === 0) {
+                container.innerHTML = `<div class="text-center py-10 text-sm text-slate-500">${appState.lang === 'ar' ? 'لا توجد نتائج مطابقة.' : 'No matching records found.'}</div>`;
+                return;
+            }
+            container.innerHTML = `
+                <table class="w-full text-sm border-collapse min-w-[640px]">
+                    <thead>
+                        <tr class="border-b border-slate-200 text-start text-xs uppercase text-slate-500 bg-slate-50">
+                            <th class="py-3 px-4 text-start font-semibold">${t.date}</th>
+                            <th class="py-3 px-4 text-start font-semibold">${t.patientLabel}</th>
+                            <th class="py-3 px-4 text-start font-semibold">${t.fractureCastType}</th>
+                            <th class="py-3 px-4 text-start font-semibold">${t.completionScore}</th>
+                            <th class="py-3 px-4 text-start font-semibold">${t.kpiAbnormal}</th>
+                            <th class="py-3 px-4 text-end font-semibold">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        ${visibleRecords.map(r => `
+                            <tr class="hover:bg-slate-50/70 transition">
+                                <td class="py-3 px-4 text-slate-600">${escapeHtml(r.date)}</td>
+                                <td class="py-3 px-4 font-semibold text-brand-dark">${escapeHtml(r.patient)}</td>
+                                <td class="py-3 px-4 text-slate-600">${escapeHtml(r.cast)}</td>
+                                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-teal-50 text-brand-primary border border-teal-200">${r.stats.pct}%</span></td>
+                                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-semibold ${r.stats.abnormal > 0 ? 'bg-red-100 text-red-700' : 'bg-slate-100 text-slate-600'}">${r.stats.abnormal}</span></td>
+                                <td class="py-3 px-4 text-end space-x-2 rtl:space-x-reverse">
+                                    <button onclick="viewRecord('${r.id}')" class="px-3 py-1 rounded-lg text-xs font-semibold bg-teal-50 text-brand-primary hover:bg-teal-100 border border-teal-200 transition">${t.viewBtn}</button>
+                                    <button onclick="promptDeleteRecord('${r.id}')" class="px-3 py-1 rounded-lg text-xs font-semibold bg-red-50 text-red-700 hover:bg-red-100 border border-red-200 transition">${t.deleteBtn}</button>
+                                </td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+        }
+
+        function viewRecord(id) {
+            const r = appState.records.find(x => x.id === id);
+            if (!r) return;
+            const isAr = appState.lang === 'ar';
+            document.getElementById('record-modal-title').textContent = `${r.patient} — ${r.cast}`;
+            const body = document.getElementById('record-modal-body');
+
+            const flaggedItems = [];
+            CHECKLIST_SYSTEMS.forEach(sys => {
+                sys.items.forEach(item => {
+                    const entry = r.checklist[item.id];
+                    if (entry && entry.status === 'abnormal') {
+                        flaggedItems.push(`<li class="text-red-700 font-medium">${isAr ? item.ar : item.en} ${entry.note ? `— <em>${escapeHtml(entry.note)}</em>` : ''}</li>`);
+                    }
+                });
+            });
+
+            body.innerHTML = `
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <div><span class="text-xs text-slate-500 block">Student</span><strong>${escapeHtml(r.student)}</strong></div>
+                    <div><span class="text-xs text-slate-500 block">Age / Sex</span><strong>${escapeHtml(r.age || '-')} / ${escapeHtml(r.sex)}</strong></div>
+                    <div><span class="text-xs text-slate-500 block">Unit</span><strong>${escapeHtml(r.unit)}</strong></div>
+                    <div><span class="text-xs text-slate-500 block">Completion</span><strong class="text-brand-primary">${r.stats.pct}%</strong></div>
+                </div>
+                <div class="p-4 rounded-xl border border-slate-200">
+                    <h4 class="font-bold text-slate-800 mb-2">Vital Signs</h4>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+                        <div>HR: <strong>${r.vitals.hr || '-'}</strong> bpm</div>
+                        <div>Temp: <strong>${r.vitals.temp || '-'}</strong> °C</div>
+                        <div>RR: <strong>${r.vitals.rr || '-'}</strong> /min</div>
+                        <div>SpO2: <strong>${r.vitals.spo2 || '-'}</strong>%</div>
+                        <div>BP: <strong>${r.vitals.sbp || '-'}/${r.vitals.dbp || '-'}</strong></div>
+                        <div>Pain: <strong>${r.vitals.pain || '-'}/10</strong></div>
+                    </div>
+                </div>
+                ${flaggedItems.length > 0 ? `
+                    <div class="p-4 rounded-xl bg-red-50 border border-red-200">
+                        <h4 class="font-bold text-red-800 mb-1.5">Abnormal / Critical Findings (${flaggedItems.length})</h4>
+                        <ul class="list-disc list-inside space-y-1 text-xs">${flaggedItems.join('')}</ul>
+                    </div>
+                ` : ''}
+                ${r.notes ? `<div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><h4 class="font-bold text-slate-800 mb-1">Notes</h4><p class="text-xs text-slate-700">${escapeHtml(r.notes)}</p></div>` : ''}
+                ${r.instructorFeedback ? `<div class="p-4 rounded-xl bg-teal-50 border border-teal-200"><h4 class="font-bold text-teal-900 mb-1">Instructor Feedback (${r.instructorStatus})</h4><p class="text-xs text-teal-800">${escapeHtml(r.instructorFeedback)}</p></div>` : ''}
+            `;
+            const modal = document.getElementById('record-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeRecordModal() {
+            const modal = document.getElementById('record-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function renderInstructorReview() {
+            const t = I18N[appState.lang];
+            const total = appState.records.length;
+            const avgPct = total > 0 ? Math.round(appState.records.reduce((s, r) => s + r.stats.pct, 0) / total) : 0;
+            const totalCrit = appState.records.reduce((s, r) => s + (r.stats.abnormal || 0), 0);
+
+            document.getElementById('inst-total-records').textContent = total;
+            document.getElementById('inst-avg-completion').textContent = `${avgPct}%`;
+            document.getElementById('inst-total-critical').textContent = totalCrit;
+
+            const container = document.getElementById('instructor-reviews-container');
+            if (total === 0) {
+                container.innerHTML = `<div class="text-center py-10 text-sm text-slate-500 border border-dashed border-slate-300 rounded-xl">${t.noRecordsYet}</div>`;
+                return;
+            }
+
+            container.innerHTML = appState.records.map(r => `
+                <div class="p-5 rounded-2xl border border-brand-border bg-slate-50/60 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <span class="font-bold text-brand-dark text-sm">${escapeHtml(r.patient)}</span>
+                            <span class="text-xs text-slate-500 mx-2">•</span>
+                            <span class="text-xs text-slate-600">${escapeHtml(r.student)}</span>
+                            <span class="text-xs text-slate-500 mx-2">•</span>
+                            <span class="text-xs text-brand-primary font-semibold">${escapeHtml(r.cast)}</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs">
+                            <span class="px-2 py-0.5 rounded-full bg-teal-50 text-brand-primary font-semibold border border-teal-200">${r.stats.pct}%</span>
+                            <span class="px-2 py-0.5 rounded-full ${r.stats.abnormal > 0 ? 'bg-red-100 text-red-700' : 'bg-slate-200 text-slate-600'} font-semibold">${r.stats.abnormal} !</span>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                        <div class="md:col-span-2">
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">${t.feedbackLabel}</label>
+                            <input type="text" id="fb-text-${r.id}" value="${escapeHtml(r.instructorFeedback || '')}" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-brand-primary/30" placeholder="Enter constructive clinical feedback...">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Status</label>
+                            <div class="flex gap-2">
+                                <select id="fb-status-${r.id}" class="flex-1 rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs">
+                                    <option value="Pending" ${r.instructorStatus === 'Pending' ? 'selected' : ''}>${t.statusPending}</option>
+                                    <option value="Approved" ${r.instructorStatus === 'Approved' ? 'selected' : ''}>${t.statusApproved}</option>
+                                    <option value="Needs Revision" ${r.instructorStatus === 'Needs Revision' ? 'selected' : ''}>${t.statusRevision}</option>
+                                </select>
+                                <button onclick="saveInstructorFeedback('${r.id}')" class="px-3 py-2 rounded-xl bg-brand-primary hover:bg-brand-hover text-white text-xs font-semibold transition">${t.saveFeedbackBtn}</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function saveInstructorFeedback(id) {
+            const r = appState.records.find(x => x.id === id);
+            if (!r) return;
+            r.instructorFeedback = document.getElementById(`fb-text-${id}`).value.trim();
+            r.instructorStatus = document.getElementById(`fb-status-${id}`).value;
+            persistRecords();
+            showToast(I18N[appState.lang].msgFeedbackSaved, 'success');
+        }
+
+        /* =====================================================================
+           8. DATA MANAGEMENT (EXPORT / IMPORT / CLEAR) & MODALS
+           ===================================================================== */
+        function exportBackup() {
+            const blob = new Blob([JSON.stringify(appState.records, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `AssessTrack_FractureCast_Backup_${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast(I18N[appState.lang].msgExported, 'success');
+        }
+
+        function importBackup(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const imported = JSON.parse(e.target.result);
+                    if (Array.isArray(imported) && imported.every(r =>
+                        r && typeof r === 'object' && typeof r.id === 'string' &&
+                        r.stats && Number.isFinite(Number(r.stats.pct)) &&
+                        r.checklist && typeof r.checklist === 'object'
+                    )) {
+                        appState.records = imported;
+                        persistRecords();
+                        updateDashboardKPIs();
+                        renderRecordsTable();
+                        renderInstructorReview();
+                        showToast(I18N[appState.lang].msgImported, 'success');
+                    } else {
+                        showToast(appState.lang === 'ar' ? 'ملف النسخة الاحتياطية غير صالح أو غير متوافق.' : 'Backup file is invalid or incompatible.', 'error');
+                    }
+                } catch (err) {
+                    showToast('Invalid JSON backup file.', 'error');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        let confirmCallback = null;
+        function showConfirm(title, message, onConfirm) {
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-message').textContent = message;
+            confirmCallback = onConfirm;
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        document.getElementById('confirm-cancel-btn').onclick = () => {
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            confirmCallback = null;
+        };
+
+        document.getElementById('confirm-ok-btn').onclick = () => {
+            if (confirmCallback) confirmCallback();
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            confirmCallback = null;
+        };
+
+        function promptDeleteRecord(id) {
+            const t = I18N[appState.lang];
+            showConfirm(t.confirmDeleteTitle, t.confirmDeleteMsg, () => {
+                appState.records = appState.records.filter(r => r.id !== id);
+                persistRecords();
+                renderRecordsTable();
+                updateDashboardKPIs();
+                showToast(t.msgDeleted, 'success');
+            });
+        }
+
+        function promptClearData() {
+            const t = I18N[appState.lang];
+            showConfirm(t.confirmClearTitle, t.confirmClearMsg, () => {
+                appState.records = [];
+                persistRecords();
+                updateDashboardKPIs();
+                renderRecordsTable();
+                renderInstructorReview();
+                showToast(t.msgCleared, 'success');
+            });
+        }
+
+        function showToast(msg, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `pointer-events-auto px-5 py-2.5 rounded-xl text-sm font-semibold shadow-lg text-white animate-fade ${
+                type === 'error' ? 'bg-red-600' : 'bg-brand-dark'
+            }`;
+            toast.textContent = msg;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+        }
+
+        if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js').catch(() => {
+                    // The app remains usable if offline installation is unavailable.
+                });
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>

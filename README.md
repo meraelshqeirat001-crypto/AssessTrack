@@ -1,47 +1,34 @@
-# AssessTrack — GitHub Pages Package
+# AssessTrack – Fracture & Cast Care
 
-A bilingual (English/Arabic) progressive web app for nursing students and instructors to practice and document a systematic head-to-toe assessment.
+A bilingual (English/Arabic) educational nursing assessment application for fracture and cast care.
 
 ## Included
-- `index.html` — complete application
-- `manifest.json` — installable PWA metadata
-- `sw.js` — offline cache
-- `icons/icon.svg` — app icon
+- Dashboard with completion and abnormal-finding summaries.
+- Structured fracture/cast checklist covering general assessment, neurovascular checks (6 P's), cast care, respiratory/fat embolism screening, mobility/safety, and documentation.
+- Educational vital-sign screening prompts.
+- Fictional practice scenarios.
+- Local assessment records with search, detail review, deletion, and print support.
+- Instructor feedback and review status.
+- JSON backup/restore and CSV export.
+- Arabic RTL / English LTR interface.
+- Installable PWA shell with service-worker caching.
 
-## Publish on GitHub Pages
-1. Create a GitHub repository named `AssessTrack`.
-2. Upload **all files and folders inside this ZIP** to the repository root (not the ZIP file itself).
-3. Open **Settings → Pages**.
-4. Under **Build and deployment**, choose **Deploy from a branch**.
-5. Select `main` and `/ (root)`, then Save.
-6. Wait for deployment and open the published URL.
+## Run locally
+1. Extract the ZIP.
+2. Open `index.html` in a modern browser for basic use.
+3. For PWA installation and service-worker offline caching, serve the folder from HTTPS or localhost (for example, GitHub Pages).
 
-Suggested repository description:
-`AssessTrack is a bilingual digital nursing education tool featuring a step-by-step head-to-toe assessment checklist, vital-sign screening alerts, clinical scoring, practice cases, instructor review, and printable nursing reports.`
+## GitHub Pages deployment
+Upload the contents of this folder to the root of your repository (or the intended project folder), keeping `index.html`, `manifest.webmanifest`, `sw.js`, and `assets/` together. Enable GitHub Pages for the repository.
 
-## Data storage
-- Assessments are saved locally in the browser on the current device.
-- Use **Settings & data → Export backup** regularly. Import the JSON backup on another device to transfer records.
-- Optional cloud sync uses Firebase Authentication (Email/Password) and Cloud Firestore. To enable it:
-  1. Create a Firebase project and register a Web App.
-  2. Enable Email/Password under Authentication.
-  3. Create a Cloud Firestore database.
-  4. Paste the Firebase web app config JSON into **Settings & data → Firebase configuration**.
-  5. Sign in / create an account and press **Sync now**.
-  6. Apply secure Firestore rules. Suggested user-isolated rule:
-     ```
-     rules_version = '2';
-     service cloud.firestore {
-       match /databases/{database}/documents {
-         match /users/{userId}/assessTrack/{document=**} {
-           allow read, write: if request.auth != null && request.auth.uid == userId;
-         }
-       }
-     }
-     ```
-- Cloud sync currently uploads the local record collection to the signed-in user's document. It does not automatically merge records across devices; export a backup before switching devices.
+## Important offline note
+The application shell and external libraries are cached by the service worker after the first successful online visit. The first load requires internet access because the original interface uses Tailwind CDN and Google Fonts. After successful caching, the app can reopen offline on the same browser/device.
 
-## Educational and clinical safety
-This application is an educational checklist and documentation aid. Vital-sign flags are simple adult screening prompts and are not diagnostic thresholds. Clinical interpretation depends on age, baseline, pregnancy status, comorbidities, symptoms, measurement quality, and local policy. A critical or concerning finding requires direct patient assessment and escalation according to facility protocol. The tool does not replace clinical judgment, instructor supervision, a validated early-warning score, or institutional documentation requirements.
+## Data and privacy
+- Records are stored in the browser's local storage on the current device.
+- Data does not automatically sync between devices or users.
+- Export a JSON backup regularly; CSV export is intended for spreadsheet review.
+- Use fictional or de-identified educational cases only. Do not enter patient names, national IDs, contact details, or identifiable clinical records.
 
-Do not enter patient-identifiable information into a student demonstration or public/shared device. Local browser storage is not an approved clinical record system.
+## Clinical safety
+AssessTrack is an educational documentation and learning aid. It is not a diagnostic device, does not replace clinical judgment, instructor supervision, emergency escalation, or local facility policy. Abnormal neurovascular findings or suspected compartment syndrome require urgent assessment and escalation according to local protocols. Vital-sign prompts are screening aids, not diagnoses.
